@@ -1,0 +1,54 @@
+This page tells how to copy objects into the app, paste them again, and rename and delete entries. For folders, see [Folders](Folders). To find an entry and see its XML, see [Find and Show XML](Find-and-Show-XML).
+
+## Copy objects in FileMaker Pro
+
+Keep the app open. In FileMaker Pro, copy objects as usual with Cmd+C. For example, copy script steps in the Script Workspace, tables or fields in **Manage Database**, or objects on a layout in Layout mode. The app adds each copy to its history.
+
+The app captures these types:
+
+| Type in the app | What you copied in FileMaker Pro |
+|---|---|
+| Scripts | Script steps |
+| Tables | Tables |
+| Fields | Fields |
+| Layout | Layout objects |
+
+The app does not capture plain text or other FileMaker clipboard types, for example custom functions (`XMFN`), the older layout type `XMLO`, whole scripts or value lists.
+
+A copy is in the history 0.4 to 0.8 seconds after Cmd+C.
+
+If you copy the same object again, the app does not make a second entry. It moves the old entry to the top.
+
+A tool that puts FileMaker objects on the clipboard can also give the entry a name and a folder. See [Clipboard Format](Clipboard-Format#name-and-folder-from-the-clipboard).
+
+For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, the app keeps the entry as FileMaker Pro wrote it and shows a warning. See [the portal check](Command-Line-Tool#portal-check).
+
+When you close the window, the app continues to keep your copies. To open the window again, click the app in the Dock, or select **Window** > **History Window** (Cmd+0). To stop the app, press Cmd+Q.
+
+## Paste an object again
+
+1. In the app, double-click the entry. Or select it and press Return, or select **File** > **Copy Entry** (Cmd+C).
+2. The row shows a green check mark and "Copied" for approximately 1 second.
+3. In FileMaker Pro, go to the place for the object (for example, the Script Workspace) and press Cmd+V.
+
+The app does not paste into FileMaker Pro for you. A copy from the app does not change the entry or its place in the list.
+
+For layout objects that fail the portal check, **Copy Entry** asks first. **Cancel** leaves the clipboard as it was. **Copy Anyway** copies the entry.
+
+## Rename an entry
+
+Without a name, the app makes a title from the XML. For a script, the title is the first comment that has text, and the number of steps.
+
+To give an entry a name, select **File** > **Rename…** (Cmd+R), or double-click the title on the right side. To go back to the automatic title, delete the name. The name does not change the XML.
+
+## Select and delete entries
+
+- Cmd+click to add an entry to the selection. Shift+click to select a range. Cmd+A selects all the entries that the list shows.
+- To delete the selected entries, press Delete, or select **File** > **Delete** (Cmd+Delete). For more than one entry, the app asks first.
+- To get deleted entries back, select **Edit** > **Undo** (Cmd+Z).
+
+When you select more than one entry, **Move to Folder** and **Delete** act on all of them.
+
+## Old entries in no folder
+
+The entries in no folder are in the **Uncategorized** group. The app keeps 500 of them. When there are more, the app deletes the oldest uncategorized entries. Entries in folders do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders). To change the limit, see [Settings](Settings).

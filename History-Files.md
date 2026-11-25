@@ -1,0 +1,57 @@
+## Where the history is
+
+The history is in `~/Library/Application Support/fm-object-clip/history/`. Each entry is a plain XML file, with an `index.json` file for the titles, names and folders. Other programs and scripts can read these files.
+
+Your history can contain the names and the logic of your FileMaker solutions. Do not put it in a public repository.
+
+A test history in another folder is possible: start the app with `-HistoryFolder PATH`, or give the command-line tool `--history DIR`. See [DEVELOPMENT.md](https://github.com/solutionscay/fm-object-clip/blob/main/docs/DEVELOPMENT.md).
+
+## The files
+
+- Each entry is one file, `<id>.xml`. The file has the clipboard data as UTF-8 XML, with no changes.
+- The file `index.json` has one item for each entry, with these fields:
+
+| Field | Value |
+|---|---|
+| `id` | An id that is different for each entry. It is also the name of the `.xml` file. |
+| `class` | `XMSS`, `XMTB`, `XMFD` or `XML2` |
+| `time` | The time of the capture, in ISO 8601 |
+| `title` | A short name from the XML. For a script: the first comment that has text, and the count of steps. If no comment has text, the first step that does something (not `Set Error Capture`, `Allow User Abort`, `Freeze Window` or `Enter Browse Mode`), as a short preview. |
+| `titleVersion` | The version of the title rules. When the rules change, the app or the CLI makes the title again one time for each entry. |
+| `sha256` | The hash of the data |
+| `source` | `clipboard`, or `cli` for an entry from `fm-object-clip-cli add` |
+| `name` | Optional. The name from **Rename** or from `fm-object-clip-cli add --name`. The window shows it in place of `title`. |
+| `folder` | Optional. The folder of the entry. |
+| `canonical` | The SHA-256 of the canonical XML, for the duplicate check. An entry from an earlier version can have no value. The app adds it when it needs it. |
+
+- The file `folders.json` has the names of the folders, also the empty folders, in the order of the list.
+- The file `settings.json` has the settings (see [Settings](Settings)).
+- The file `.last-restore.json` has the class and the hashes of the last entry that **Copy Entry** or `fm-object-clip-cli restore` put on the clipboard. When the clipboard gets other contents, the app deletes the file.
+- The file `.generation` changes at each **Replace** from a backup (app or CLI). When an open window sees a new value, it clears its Undo steps, so that an Undo cannot bring entries of the old history into the new one.
+- The history keeps 500 uncategorized entries (entries in no folder). You can change the limit in **Settings**. When there are more uncategorized entries, the app or the CLI deletes the oldest uncategorized entries. Entries in folders do not count, and the app never deletes them.
+- If a new capture has the same class and the same content as an entry, the app does not add a new entry. It moves the old entry to the top, and the entry keeps the bytes of the first capture. The same content is the same bytes, or the same canonical XML.
+- A copy from the app (**Copy Entry**) or from `fm-object-clip-cli restore` does not change the entry. The entry keeps its time and its place. When you paste, FileMaker Pro can put the same object on the clipboard again. The app does not move the entry for this capture. The rule stops when the clipboard gets other contents. Then an identical copy in FileMaker Pro moves the entry to the top again.
+- The canonical XML does not include these items:
+  - the XML declaration
+  - the whitespace between elements
+  - the order of the attributes
+  - character references
+  - the form of empty elements (`<a/>` or `<a></a>`)
+- FileMaker Pro can put one script on the clipboard two times, a few seconds apart. First it puts compact XML. Then it puts pretty-printed XML with a declaration and a text flavor. The two captures give one entry.
+
+The files are plain XML and JSON. Scripts and agents can read them without the app.
+
+## Backup file format
+
+A backup is one file with the full history: all the entries with their XML, all the folders in their order, and the settings. The file is UTF-8 JSON, pretty-printed, with sorted keys:
+
+| Field | Value |
+|---|---|
+| `format` | `fm-object-clip-backup` |
+| `version` | `1`. The app refuses a higher version. |
+| `created` | The time of the backup, ISO 8601 |
+| `folders` | The folder names, in their order |
+| `settings` | The object of `settings.json`, or `null` |
+| `entries` | The entries, newest first. Each entry has the fields of `index.json`, and `data`: the XML bytes in base64. The bytes must agree with `sha256`. |
+
+The command-line tool has the same operations: `backup FILE` and `import-backup FILE [--replace]`. See [Command-Line Tool](Command-Line-Tool#commands) and [Backup and Restore](Backup-and-Restore).
