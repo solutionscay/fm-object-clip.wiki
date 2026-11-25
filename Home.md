@@ -4,27 +4,27 @@ When you copy script steps, tables, fields or layout objects in FileMaker Pro, t
 
 Use it to keep the script steps, fields and layout objects that you use again in many solutions, or to move objects from one file to another without losing them when you copy something else.
 
-![The fm-object-clip window. On the left, the folders Invoicing, CRM and Snippets and the Uncategorized group list the captured objects, each with a colored type badge and a date. On the right, the selected script, Invoice - Create PDF, shows its steps.](images/01-main-window-light.png)
+![The fm-object-clip window. On the left, the folders Invoicing, CRM and Snippets and the Uncategorized group list the captured objects, each with a colored type badge and a date. On the right, the selected script, Invoice - Create PDF, shows its steps.](https://github.com/solutionscay/fm-object-clip/wiki/images/01-main-window-light.png)
 
 fm-object-clip keeps only FileMaker objects. It never keeps plain text, and no setting changes this.
 
 ## Start here
 
-- [Install](Install): build the app and open it the first time.
-- [Usage Guide](Usage-Guide): copy, paste again, rename and delete entries.
-- [Folders](Folders): keep the entries of a project together.
+- [Install](https://github.com/solutionscay/fm-object-clip/wiki/Install): build the app and open it the first time.
+- [Usage Guide](https://github.com/solutionscay/fm-object-clip/wiki/Usage-Guide): copy, paste again, rename and delete entries.
+- [Folders](https://github.com/solutionscay/fm-object-clip/wiki/Folders): keep the entries of a project together.
 
 ## More
 
-- [Find and Show XML](Find-and-Show-XML)
-- [Settings](Settings) and [Backup and Restore](Backup-and-Restore)
-- [Menus and Shortcuts](Menus-and-Shortcuts)
-- [FAQ and Troubleshooting](FAQ-and-Troubleshooting), with the limits of the app
+- [Find and Show XML](https://github.com/solutionscay/fm-object-clip/wiki/Find-and-Show-XML)
+- [Settings](https://github.com/solutionscay/fm-object-clip/wiki/Settings) and [Backup and Restore](https://github.com/solutionscay/fm-object-clip/wiki/Backup-and-Restore)
+- [Menus and Shortcuts](https://github.com/solutionscay/fm-object-clip/wiki/Menus-and-Shortcuts)
+- [FAQ and Troubleshooting](https://github.com/solutionscay/fm-object-clip/wiki/FAQ-and-Troubleshooting), with the limits of the app
 
 ## For scripts, agents and tool authors
 
-- [Command-Line Tool](Command-Line-Tool): read and change the history from a terminal, a script or an agent.
-- [History Files](History-Files): the file format of the history and of a backup.
-- [Clipboard Format](Clipboard-Format): how a tool puts FileMaker objects on the clipboard, with a name and a folder.
+- [Command-Line Tool](https://github.com/solutionscay/fm-object-clip/wiki/Command-Line-Tool): read and change the history from a terminal, a script or an agent.
+- [History Files](https://github.com/solutionscay/fm-object-clip/wiki/History-Files): the file format of the history and of a backup.
+- [Clipboard Format](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format): how a tool puts FileMaker objects on the clipboard, with a name and a folder.
 
 To build or change the code, see [DEVELOPMENT.md](https://github.com/solutionscay/fm-object-clip/blob/main/docs/DEVELOPMENT.md) in the repository.
