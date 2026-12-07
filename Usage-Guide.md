@@ -1,4 +1,4 @@
-This page tells how to copy objects into the app, paste them again, and rename and delete entries. For folders, see [Folders](Folders). To find an entry and see its XML, see [Find and Show XML](Find-and-Show-XML).
+This page tells how to copy objects into the app, paste them again, and rename and delete entries. For folders, the order of the entries and the clip numbers, see [Folders](Folders). To take finished work out of the list, see [Archive](Archive). To find an entry and see its XML, see [Find and Show XML](Find-and-Show-XML).
 
 ## Copy objects in FileMaker Pro
 
@@ -17,9 +17,11 @@ The app does not capture plain text or other FileMaker clipboard types, for exam
 
 A copy is in the history 0.4 to 0.8 seconds after Cmd+C.
 
-If you copy the same object again, the app does not make a second entry. It moves the old entry to the top.
+If you copy the same object again, the app does not make a second entry. It gives the old entry the new time. In a group that shows the newest entry first, the entry moves to the top. If the entry was archived, it goes back to the main list.
 
-A tool that puts FileMaker objects on the clipboard can also give the entry a name and a folder. See [Clipboard Format](Clipboard-Format#name-and-folder-from-the-clipboard).
+A new copy from FileMaker Pro goes to the **Uncategorized** group. Each entry row shows its type, its [clip number](Folders#clip-numbers), its name and its time.
+
+A tool that puts FileMaker objects on the clipboard can also give the entry a name, a folder and a sort order. See [Clipboard Format](Clipboard-Format#name-folder-and-order-from-the-clipboard).
 
 For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, the app keeps the entry as FileMaker Pro wrote it and shows a warning. See [the portal check](Command-Line-Tool#portal-check).
 
@@ -27,8 +29,8 @@ When you close the window, the app continues to keep your copies. To open the wi
 
 ## Paste an object again
 
-1. In the app, double-click the entry. Or select it and press Return, or select **File** > **Copy Entry** (Cmd+C).
-2. The row shows a green check mark and "Copied" for approximately 1 second.
+1. In the app, double-click the entry. Or select it and press Return, select **File** > **Copy Entry** (Cmd+C), or right-click it and select **Copy Script Steps**, **Copy Tables**, **Copy Fields** or **Copy Layout Objects**.
+2. The row shows a green check mark and "Copied" for about 1 second.
 3. In FileMaker Pro, go to the place for the object (for example, the Script Workspace) and press Cmd+V.
 
 The app does not paste into FileMaker Pro for you. A copy from the app does not change the entry or its place in the list.
@@ -41,14 +43,17 @@ Without a name, the app makes a title from the XML. For a script, the title is t
 
 To give an entry a name, select **File** > **Rename…** (Cmd+R), or double-click the title on the right side. To go back to the automatic title, delete the name. The name does not change the XML.
 
+To copy the title as text, click the copy icon to the left of the title on the right side, or right-click the entry and select **Copy Name**. The app does not keep plain text, so this does not make an entry. Without a name, the app copies the automatic title.
+
 ## Select and delete entries
 
 - Cmd+click to add an entry to the selection. Shift+click to select a range. Cmd+A selects all the entries that the list shows.
-- To delete the selected entries, press Delete, or select **File** > **Delete** (Cmd+Delete). For more than one entry, the app asks first.
+- To delete the selected entries, press Delete, or select **File** > **Delete…** (Cmd+Delete). The app asks first. Press Return, or click **Delete**, to delete the entries.
 - To get deleted entries back, select **Edit** > **Undo** (Cmd+Z).
+- To stop the question, select **Don't ask again** in the question (macOS 14 and later), or turn off **Settings** > **General** > **Ask before delete**.
 
-When you select more than one entry, **Move to Folder** and **Delete** act on all of them.
+When you select more than one entry, **Move to Folder…**, **Archive** and **Delete…** act on all of them. When you right-click an entry in the selection, **Move to Folder**, **Archive** and **Delete…** in the menu act on all the selected entries.
 
 ## Old entries in no folder
 
-The entries in no folder are in the **Uncategorized** group. The app keeps 500 of them. When there are more, the app deletes the oldest uncategorized entries. Entries in folders do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders). To change the limit, see [Settings](Settings).
+The entries in no folder are in the **Uncategorized** group. The app keeps 500 of them. When there are more, the app deletes the oldest uncategorized entries. Entries in folders and archived entries do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders) or [archive](Archive) it. To change the limit, see [Settings](Settings).
