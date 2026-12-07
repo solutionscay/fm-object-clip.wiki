@@ -13,16 +13,17 @@ The app checks the clipboard (`NSPasteboard.changeCount`) every 0.4 seconds, bec
 
 The pasteboard type of a class is `CorePasteboardFlavorType 0x` followed by the hex of the 4 ASCII letters. For example, the type of `XMSS` is `CorePasteboardFlavorType 0x584D5353`.
 
-## Name and folder from the clipboard
+## Name, folder and order from the clipboard
 
-A tool that puts FileMaker objects on the clipboard can add two more classes. They give the entry a name and put it in a folder. FileMaker Pro does not know these classes, so it pastes the FileMaker class only.
+A tool that puts FileMaker objects on the clipboard can add three more classes. They give the entry a name, put it in a folder, and set its place in the folder. FileMaker Pro does not know these classes, so it pastes the FileMaker class only.
 
 | Class | Pasteboard type | Value |
 |---|---|---|
 | `FOPN` | `CorePasteboardFlavorType 0x464F504E` | The name of the entry |
 | `FOPF` | `CorePasteboardFlavorType 0x464F5046` | The folder of the entry |
+| `FOPO` | `CorePasteboardFlavorType 0x464F504F` | The sort order of the entry in its folder: a positive integer |
 
-Each class is optional. The app capture, `fm-object-clip-cli watch` and `fm-object-clip-cli info` read them.
+Each class is optional. The app capture, `fm-object-clip-cli watch` and `fm-object-clip-cli info` read them. `fm-object-clip-cli add --order N` sets the same sort order as `FOPO`.
 
 ### Write all the classes in one clipboard write
 
@@ -30,39 +31,57 @@ The change count of the clipboard changes when a program clears it or declares i
 
 Do this:
 
-1. Declare all the types at once: the FileMaker class, `FOPN` and `FOPF`.
+1. Declare all the types at once: the FileMaker class, `FOPN`, `FOPF` and `FOPO`.
 2. Set the data of each type at once, with no wait between the calls.
 
 ```swift
 let fm = NSPasteboard.PasteboardType("CorePasteboardFlavorType 0x584D5353")    // XMSS
 let name = NSPasteboard.PasteboardType("CorePasteboardFlavorType 0x464F504E")  // FOPN
 let folder = NSPasteboard.PasteboardType("CorePasteboardFlavorType 0x464F5046") // FOPF
+let order = NSPasteboard.PasteboardType("CorePasteboardFlavorType 0x464F504F")  // FOPO
 let pb = NSPasteboard.general
-pb.declareTypes([fm, name, folder], owner: nil)
+pb.declareTypes([fm, name, folder, order], owner: nil)
 pb.setData(xmlData, forType: fm)
 pb.setData(Data("Invoice - Create PDF".utf8), forType: name)
 pb.setData(Data("Invoicing".utf8), forType: folder)
+pb.setData(Data("3".utf8), forType: order)
 ```
 
 Do not use `clearContents` and then one `setData` call for each type: then the types arrive one by one. Do not use `NSPasteboardItem` with these type names. It refuses them (`setData` returns false and logs "is not a valid UTI string").
 
-If a tool sets the data slowly, with a pause between the calls, the capture can come before the name or the folder. Then the entry has no name, or it goes to the **Uncategorized** group. The app does not change the entry later. So write all the classes together.
+If a tool sets the data slowly, with a pause between the calls, the capture can come before the name, the folder or the order. Then the entry has no name, it goes to the **Uncategorized** group, or it has no sort order. The app does not change the entry later. So write all the classes together.
 
-### How the app reads the values
+### How the app reads the name and the folder
 
 - The data must be UTF-8 text. Data that is not valid UTF-8 is the same as no value.
 - Line breaks and tabs become spaces. The app removes the other control characters (for example NUL).
 - The app removes the spaces at the start and the end, and keeps the first 200 characters.
 - An empty value is the same as no value.
-- If one clipboard write has more than one FileMaker class, each object gets the same name and the same folder. FileMaker Pro itself puts one of these classes on the clipboard at a time.
+- If one clipboard write has more than one FileMaker class, each object gets the same name, the same folder and the same order. FileMaker Pro itself puts one of these classes on the clipboard at a time.
+
+### How the app reads the order
+
+- The data must be UTF-8 text with only the digits 0 to 9, for example `3`. Zeros at the start (`003`) and spaces or line breaks at the start and the end are permitted.
+- The value must be 1 or more. `0`, a negative number, a sign (`+3`), a decimal point, or a number that is too large is the same as no value. The capture ignores a bad value and keeps the entry. `add --order` refuses a bad value with exit code 2.
 
 ### What the app does with them
 
 - If the folder does not exist, the app makes it. The match with an existing folder ignores case: `project a` goes into `Project A`.
 - An entry with a folder is not in the **Uncategorized** group, so it does not count for the Uncategorized limit, and the app never deletes it for the limit. An entry with no `FOPF` goes to the **Uncategorized** group and counts. It can make the app delete the oldest uncategorized entry.
 - A folder value that is the name of the Uncategorized group is the same as no folder. The app compares it with the name in Settings and with the default name "Uncategorized", and ignores case. So no folder named "Uncategorized" is made. The exception: if you made a folder with that name yourself, the entry goes into that folder.
-- If the class and the XML are the same as an entry, the app does not make a new entry. It moves that entry to the top, and a new name or a new folder replaces the old one. With a folder, the entry leaves the **Uncategorized** group. With no `FOPF` (or the Uncategorized name), the entry stays in its folder.
-- **Copy Entry** and `fm-object-clip-cli restore` put the FileMaker class only, not the name or the folder.
+- If the class and the XML are the same as an entry, the app does not make a new entry. It gives that entry the time of the new capture, and a new name, a new folder or a new order replaces the old one. With a folder, the entry leaves the **Uncategorized** group. With no `FOPF` (or the Uncategorized name), the entry stays in its folder. With no `FOPO`, the entry keeps its order in the same folder. A move to another folder clears the old order.
+- **Copy Entry** and `fm-object-clip-cli restore` put the FileMaker class only, not the name, the folder or the order.
+
+### What the order does
+
+`FOPO` sets the sort order of the entry in its folder, or in the **Uncategorized** group. It does not set the clip number that the app shows, and it does not change the name. The app does not add the number to the name, and does not remove a number from the name.
+
+- In a group where one or more entries have an order, the entries with an order come first, the lowest order first. Entries with the same order are newest first.
+- The entries with no order come after them, newest first.
+- The clip number is the place of the entry in its group: 1, 2, 3 and so on. So two entries with the orders `10` and `20`, and no other entries with an order, show as clip 1 and clip 2.
+- A drag in the app gives each entry of the group a new order. See [The order in a folder](Folders#the-order-in-a-folder).
+
+In the files, the order is the field `position`, which starts at 0. `FOPO` 1 is `position` 0. The JSON of the command-line tool shows the order as `order`, which starts at 1. See [History Files](History-Files#the-files).
 - The rule for the Uncategorized name is for the clipboard only. `fm-object-clip-cli add --folder Uncategorized` makes a folder with that name, as before.
 
 ## Portal check for layout objects

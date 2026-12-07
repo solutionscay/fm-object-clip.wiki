@@ -1,7 +1,8 @@
-`fm-object-clip-cli` reads and changes the same history as the app, from a terminal, a script or an AI agent. It is in `build/bin/fm-object-clip-cli` after you build (see [Install](Install)), and also inside the app at `FMObjectClip.app/Contents/MacOS/fm-object-clip-cli`.
+`fm-object-clip-cli` reads and changes the same history as the app, from a terminal, a script or an AI agent. It is inside the app at `FMObjectClip.app/Contents/MacOS/fm-object-clip-cli`. If you build the app from the source code, it is also in `build/bin/fm-object-clip-cli` (see [Install](Install)).
 
 ```bash
 fm-object-clip-cli list --folder "Invoicing"
+fm-object-clip-cli restore --folder "Invoicing" 2
 fm-object-clip-cli restore 20261120-180123-0f558176
 ```
 
@@ -11,36 +12,68 @@ Run `fm-object-clip-cli --help` for all the commands.
 
 The app and the tool can change the history at the same time. Each change locks the history (the file `.lock` in the history folder), reads the latest `index.json` and `folders.json`, and writes the files atomically. The app sees each change on disk and shows it at once.
 
+## Select an entry
+
+`show`, `xml` and `restore` take `CLIP`. `CLIP` is one of these:
+
+- `ID`: the id of the entry, from `list`. The id of an entry does not change.
+- `--folder NAME N`: clip `N` in the folder `NAME`. Clip 1 is the first entry of the folder.
+- `--no-folder N`: clip `N` in the **Uncategorized** group.
+
+The clip number is the number that the app shows on the row: the place of the entry in its folder now. A folder, a type or a search filter does not change it. The numbers are for the active entries. Add `--archived` to use the numbers of the archive view. The number of an entry changes when entries come into the folder, go out of it, or move in it. So in a script that must find the same entry later, use the id.
+
+If `N` is not a positive integer, the tool stops with exit code 2. If the folder has no clip `N`, the tool stops with exit code 3.
+
+The other commands that change an entry (`rename`, `move`, `delete`, `archive` and `unarchive`) take the id only.
+
 ## Commands
 
-Each command takes `--history DIR` (the default is the history of the app) and `--json`. The IDs come from `list`.
+Each command takes `--history DIR` (the default is the history of the app) and `--json`.
 
 | Command | What it does |
 |---|---|
-| `list [--folder NAME \| --no-folder] [--class C] [--search TEXT] [--limit N]` | The entries, newest first. The search looks in the name, the automatic title and the XML. |
-| `show ID` | The data of one entry. |
-| `xml ID` | The stored XML bytes, to stdout. |
-| `folders` | The folders, in the order of the list, and the number of entries in each. |
-| `info` | The FileMaker objects on the clipboard now, with the name and the folder from `FOPN` and `FOPF` if the clipboard has them. |
-| `add FILE.xml --class C [--name NAME] [--folder NAME] [--force]` | Adds an entry from a file, with the rules of a capture. If the class and the XML are the same as an entry, it updates the name and the folder of that entry. For `XML2`, the tool does the [portal check](#portal-check) first. |
-| `restore ID [--force]` | Puts the entry on the clipboard with its class. The entry keeps its time and its place. For `XML2`, the tool does the [portal check](#portal-check) first. |
+| `list [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--search TEXT] [--limit N]` | The entries, in the order of the list in the app: the folders in their order, then the **Uncategorized** group. The default is the active entries. `--archived` gives the archived entries. The search looks in the name, the automatic title and the XML. The filters do not change the clip numbers. `--limit N` gives the first `N` entries. |
+| `show CLIP` | The data of one entry. |
+| `xml CLIP` | The stored XML bytes, to stdout. |
+| `folders` | The folders, in the order of the list, and the number of entries in each. An archived folder has the word `archived`. |
+| `info` | The FileMaker objects on the clipboard now, with the name, the folder and the order from `FOPN`, `FOPF` and `FOPO` if the clipboard has them. |
+| `add FILE.xml --class C [--name NAME] [--folder NAME] [--order N] [--force]` | Adds an entry from a file, with the rules of a capture. If the class and the XML are the same as an entry, it updates the name, the folder and the order of that entry. `--order N` sets the sort order in the folder, the same as `FOPO` (see [What the order does](Clipboard-Format#what-the-order-does)). `N` must be a positive integer. For `XML2`, the tool does the [portal check](#portal-check) first. |
+| `restore CLIP [--force]` | Puts the entry on the clipboard with its class. The entry keeps its time and its place. For `XML2`, the tool does the [portal check](#portal-check) first. |
 | `rename ID NAME` | Gives the entry a name. `""` gives the automatic title again. |
-| `move ID FOLDER` | Moves the entry to the folder. The tool makes the folder if necessary. |
+| `move ID FOLDER` | Moves the entry to the folder. The tool makes the folder if necessary. A move to another folder clears the order of the entry. |
 | `move ID --no-folder` | Takes the entry out of its folder. It goes to the uncategorized group. |
 | `delete ID [ID ...]` | Deletes the entries. If an ID does not exist, the tool deletes nothing. |
+| `archive ID [ID ...]` | Archives the entries. The app does not show them until you select **View** > **Show Archived**. The limit does not count them. If an ID does not exist, the tool changes nothing. |
+| `unarchive ID [ID ...]` | Puts the entries back in the main list. An entry in an archived folder goes to the uncategorized group, and the folder stays archived. If an ID does not exist, the tool changes nothing. |
 | `folder new NAME` | Makes a folder. |
 | `folder rename OLD NEW` | Renames a folder. Its entries go with it. |
-| `folder delete NAME` | Deletes a folder. Its entries go to the uncategorized group. |
+| `folder delete NAME` | Deletes a folder. Its entries go to the uncategorized group. The entries of an archived folder stay archived. |
 | `folder move NAME POSITION` | Moves a folder to a position in the list. Position 1 is the first. A position after the end puts the folder last. Its entries stay in it. It shows the folders in the new order. |
+| `folder archive NAME` | Archives a folder with all its entries. |
+| `folder unarchive NAME` | Puts an archived folder back in the main list. |
 | `settings` | Shows the settings. |
 | `settings set KEY VALUE` | Sets one setting. `KEY` is `appearance` (`system`, `light` or `dark`), `uncategorized-name` (text), or `uncategorized-limit` (10 to 100000). A lower limit deletes the oldest uncategorized entries at once, with no question. The tool shows how many entries it deleted. A bad key or value gives exit code 2. |
 | `backup FILE [--force]` | Writes the full history to one backup file (see [Backup](History-Files#backup-file-format)). The tool does not overwrite a file that exists, except with `--force`. |
 | `import-backup FILE` | Merge: adds the entries of the backup that are not in the history, and the missing folders. The settings do not change. |
 | `import-backup FILE --replace` | Replace: replaces the full history and the settings with the backup. First, the tool saves the current history to the `backups` folder next to the history folder. |
-| `watch` | Adds each FileMaker object on the clipboard to the history, without the app. If a layout object fails the [portal check](#portal-check), the tool keeps it and writes a warning to stderr. |
+| `watch` | Adds each FileMaker object on the clipboard to the history, without the app. If a layout object fails the [portal check](#portal-check), the tool keeps it and writes a warning to stderr. Press Ctrl+C to stop. |
 | `help`, `--help` | Shows the help. |
 
-`C` is `XMSS`, `XMTB`, `XMFD` or `XML2`.
+`C` is `XMSS`, `XMTB`, `XMFD` or `XML2`. `--order` is permitted with `add` only. Use `--active` or `--archived`, not the two together.
+
+## Text output
+
+`list` writes one line for each entry. The fields have a tab between them:
+
+1. the id
+2. the class
+3. the time
+4. the folder, or `-` for no folder
+5. the title
+6. `archived`, for an archived entry only
+7. the clip number
+
+The clip number is always the last field. `add`, `rename` and `move` write the fields 1 to 5 for the entry. `archive` and `unarchive` write the fields 1 to 6.
 
 ## Portal check
 
@@ -72,6 +105,9 @@ With `--json`, the read commands give an entry or a list of entries. The write c
 | `autoTitle` | The title from the XML |
 | `name` | The name, or `null` |
 | `folder` | The folder, or `null` |
+| `order` | The sort order in the folder, from 1, or `null`. It is the `position` of the index plus 1. It is not the clip number. |
+| `number` | The clip number: the place in the folder now, from 1. Only `list`, `show` and `restore` give it. |
+| `archived` | `true` if the entry or its folder is archived |
 | `time` | The time of the last capture, ISO 8601 |
 | `sha256` | The hash of the XML |
 | `source` | `clipboard`, or `cli` for `add` |
@@ -79,7 +115,9 @@ With `--json`, the read commands give an entry or a list of entries. The write c
 | `file` | The path of the XML file |
 | `canonical` | The SHA-256 of the canonical XML. Two entries with the same class and the same value are the same object. |
 
-A folder is `{"name", "count"}`. `folder rename` also gives `oldName`. `folder delete` gives `{"name", "movedEntries"}`. `settings` gives `{"appearance", "uncategorizedName", "uncategorizedLimit"}`. `settings set` also gives `deletedEntries`. `folder move` gives the list of folders in the new order. `info` gives `{"class", "bytes", "name", "folder"}` for each object. `name` and `folder` are `null` when the clipboard has no `FOPN` or `FOPF` (see [Name and folder from the clipboard](Clipboard-Format#name-and-folder-from-the-clipboard)). `backup` gives `{"file", "entries", "folders", "settings"}`. `import-backup` gives `{"mode": "merge", "added", "skippedDuplicates", "foldersAdded"}`, or `{"mode": "replace", "entries", "folders", "safetyBackup"}`.
+`unarchive` also gives `movedFrom` for an entry that left an archived folder: the name of that folder.
+
+A folder is `{"name", "count", "archived"}`. `folder rename` also gives `oldName`. `folder delete` gives `{"name", "movedEntries"}`. `settings` gives `{"appearance", "uncategorizedName", "uncategorizedLimit"}`. `settings set` also gives `deletedEntries`. `folder move` gives the list of folders in the new order. `info` gives `{"class", "bytes", "name", "folder", "order"}` for each object. `name`, `folder` and `order` are `null` when the clipboard has no `FOPN`, `FOPF` or `FOPO` (see [Name, folder and order from the clipboard](Clipboard-Format#name-folder-and-order-from-the-clipboard)). `backup` gives `{"file", "entries", "folders", "settings"}`. `import-backup` gives `{"mode": "merge", "added", "skippedDuplicates", "foldersAdded"}`, or `{"mode": "replace", "entries", "folders", "safetyBackup"}`.
 
 ## Exit codes
 
@@ -87,21 +125,26 @@ A folder is `{"name", "count"}`. `folder rename` also gives `oldName`. `folder d
 |---|---|
 | 0 | OK |
 | 1 | Error, for example a folder name that exists, or a file that is not a correct backup |
-| 2 | Bad usage, for example an unknown command or class |
-| 3 | Not found: an entry, a folder or a file |
+| 2 | Bad usage, for example an unknown command or class, or a clip number that is not a positive integer |
+| 3 | Not found: an entry, a folder, a clip number or a file |
 
 The tool writes errors to stderr.
 
 ## Examples
 
 ```bash
-CLI=build/bin/fm-object-clip-cli
+CLI=/Applications/FMObjectClip.app/Contents/MacOS/fm-object-clip-cli
 $CLI list --folder "Project A" --json
-$CLI xml 20261120-180123-0f558176 > fields.xml
+$CLI list --archived
+$CLI show --folder "Project A" 2
+$CLI xml --no-folder 3 > fields.xml
+$CLI restore --folder "Project A" 2
 $CLI restore 20261120-180123-0f558176
 $CLI move 20261120-180123-0f558176 "Project A"
 $CLI folder new "Project B"
-$CLI add contacts-fields.xml --class XMFD --name "Contact fields" --folder "Project A"
+$CLI add contacts-fields.xml --class XMFD --name "Contact fields" --folder "Project A" --order 1
+$CLI archive 20261120-180123-0f558176
+$CLI folder archive "Project B"
 $CLI settings set uncategorized-limit 1000
 $CLI backup ~/Desktop/fm-object-clip-backup.json
 $CLI import-backup ~/Desktop/fm-object-clip-backup.json --json
