@@ -1,6 +1,6 @@
 fm-object-clip is a clipboard history for FileMaker Pro objects on macOS.
 
-When you copy script steps, tables, fields or layout objects in FileMaker Pro, the app keeps a copy. You can give the copies names and sort them into folders. Later, you select a copy in the app, the app puts it on the clipboard again, and you paste it in FileMaker Pro with Cmd+V.
+When you copy script steps, tables, fields or layout objects in FileMaker Pro, the app keeps a copy. You can give the copies names, sort them into folders, and drag them into the order that you want. Later, you select a copy in the app, the app puts it on the clipboard again, and you paste it in FileMaker Pro with Cmd+V.
 
 Use it to keep the script steps, fields and layout objects that you use again in many solutions, or to move objects from one file to another without losing them when you copy something else.
 
@@ -10,9 +10,10 @@ fm-object-clip keeps only FileMaker objects. It never keeps plain text, and no s
 
 ## Start here
 
-- [Install](https://github.com/solutionscay/fm-object-clip/wiki/Install): build the app and open it the first time.
+- [Install](https://github.com/solutionscay/fm-object-clip/wiki/Install): download or build the app, open it the first time, and update it.
 - [Usage Guide](https://github.com/solutionscay/fm-object-clip/wiki/Usage-Guide): copy, paste again, rename and delete entries.
-- [Folders](https://github.com/solutionscay/fm-object-clip/wiki/Folders): keep the entries of a project together.
+- [Folders](https://github.com/solutionscay/fm-object-clip/wiki/Folders): keep the entries of a project together, change their order, and use the clip numbers.
+- [Archive](https://github.com/solutionscay/fm-object-clip/wiki/Archive): take finished folders and entries out of the list, and keep them.
 
 ## More
 
@@ -25,6 +26,6 @@ fm-object-clip keeps only FileMaker objects. It never keeps plain text, and no s
 
 - [Command-Line Tool](https://github.com/solutionscay/fm-object-clip/wiki/Command-Line-Tool): read and change the history from a terminal, a script or an agent.
 - [History Files](https://github.com/solutionscay/fm-object-clip/wiki/History-Files): the file format of the history and of a backup.
-- [Clipboard Format](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format): how a tool puts FileMaker objects on the clipboard, with a name and a folder.
+- [Clipboard Format](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format): how a tool puts FileMaker objects on the clipboard, with a name, a folder and a sort order.
 
 To build or change the code, see [DEVELOPMENT.md](https://github.com/solutionscay/fm-object-clip/blob/main/docs/DEVELOPMENT.md) in the repository.

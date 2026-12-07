@@ -4,6 +4,7 @@
 - [Install](Install)
 - [Usage Guide](Usage-Guide)
 - [Folders](Folders)
+- [Archive](Archive)
 - [Find and Show XML](Find-and-Show-XML)
 - [Settings](Settings)
 - [Backup and Restore](Backup-and-Restore)
