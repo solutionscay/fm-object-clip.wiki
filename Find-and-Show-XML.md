@@ -1,7 +1,9 @@
 ## Find an entry
 
 - **Filter by type:** click All, Scripts, Tables, Fields or Layout at the top of the window, or use **View** > **All Types** (Cmd+1) to **Layout** (Cmd+5).
-- **Search:** type in the search field. The search finds text in the name, in the automatic title and in the XML.
+- **Search:** type in the search field. The search finds the name that each row shows: the name you gave the entry, or its automatic title if it has no name. The search is not case-sensitive and finds a part of the name. It works together with the type filter.
+
+The search in the app does not find text in the XML of an entry. To find an entry by a word in its XML, use the [command-line tool](Command-Line-Tool): `fm-object-clip-cli list --search TEXT` looks in the name, the automatic title and the XML. The XML view in the app has no Find command.
 
 While a filter or a search is active, the list shows only the folders that have a match, and these folders are open. The entries keep their [clip numbers](Folders#clip-numbers).
 
