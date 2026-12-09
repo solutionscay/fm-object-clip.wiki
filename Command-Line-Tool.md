@@ -32,7 +32,9 @@ Each command takes `--history DIR` (the default is the history of the app) and `
 
 | Command | What it does |
 |---|---|
-| `list [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--search TEXT] [--limit N]` | The entries, in the order of the list in the app: the folders in their order, then the **Uncategorized** group. The default is the active entries. `--archived` gives the archived entries. The search looks in the name, the automatic title and the XML. The filters do not change the clip numbers. `--limit N` gives the first `N` entries. |
+| `list [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--search TEXT] [--limit N]` | The entries, in the order of the list in the app: the folders in their order, then the **Uncategorized** group. The default is the active entries. `--archived` gives the archived entries. `--search TEXT` looks in the name, the automatic title and the XML, the same as `find-text`. The filters do not change the clip numbers. `--limit N` gives the first `N` entries. |
+| `find-name TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries whose shown name contains `TEXT`: the name of the entry, or its automatic title if it has no name. The search is not case-sensitive and finds a part of the name. It is the same search as the search field in the app. It does not look in the XML. The output is the same as for `list`. |
+| `find-text TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries that contain `TEXT` in the name, the automatic title or the XML. The search is not case-sensitive. The output is the same as for `list`. |
 | `show CLIP` | The data of one entry. |
 | `xml CLIP` | The stored XML bytes, to stdout. |
 | `folders` | The folders, in the order of the list, and the number of entries in each. An archived folder has the word `archived`. |
@@ -63,7 +65,7 @@ Each command takes `--history DIR` (the default is the history of the app) and `
 
 ## Text output
 
-`list` writes one line for each entry. The fields have a tab between them:
+`list`, `find-name` and `find-text` write one line for each entry. The fields have a tab between them:
 
 1. the id
 2. the class
@@ -136,6 +138,8 @@ The tool writes errors to stderr.
 CLI=/Applications/FMObjectClip.app/Contents/MacOS/fm-object-clip-cli
 $CLI list --folder "Project A" --json
 $CLI list --archived
+$CLI find-name "invoice"
+$CLI find-text "Contacts::Email" --class XMSS
 $CLI show --folder "Project A" 2
 $CLI xml --no-folder 3 > fields.xml
 $CLI restore --folder "Project A" 2
