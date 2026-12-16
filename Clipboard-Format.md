@@ -37,7 +37,7 @@ Each class is optional. The app capture, `fm-object-clip-cli watch` and `fm-obje
 
 ### Write all the classes in one clipboard write
 
-The change count of the clipboard changes when a program clears it or declares its types. It does not change when the program sets the data of one more type. So the app cannot see when a write is complete. It waits until the clipboard is stable (up to about 1 second, see [Clipboard capture](#clipboard-capture)), and then it captures one time. A value that arrives after the capture is ignored.
+The change count of the clipboard changes when a program clears it or declares its types. It does not change when the program sets the data of one more type. So the app cannot see when a write is complete. It waits until the clipboard is stable (up to 1.2 seconds, see [Clipboard capture](#clipboard-capture)), and then it captures one time. A value that arrives after the capture is ignored.
 
 Do this:
 
@@ -79,6 +79,7 @@ If a tool sets the data slowly, with a pause between the calls, the capture can 
 - If the folder does not exist, the app makes it. The match with an existing folder ignores case: `project a` goes into `Project A`.
 - An entry with a folder is not in the **Uncategorized** group, so it does not count for the Uncategorized limit, and the app never deletes it for the limit. An entry with no `FOPF` goes to the **Uncategorized** group and counts. It can make the app delete the oldest uncategorized entry.
 - A folder value that is the name of the Uncategorized group is the same as no folder. The app compares it with the name in Settings and with the default name "Uncategorized", and ignores case. So no folder named "Uncategorized" is made. The exception: if you made a folder with that name yourself, the entry goes into that folder.
+- The rule for the Uncategorized name is for the clipboard only. `fm-object-clip-cli add --folder Uncategorized` makes a folder with that name.
 - If the class and the XML are the same as an entry, the app does not make a new entry. It gives that entry the time of the new capture, and a new name, a new folder or a new order replaces the old one. With a folder, the entry leaves the **Uncategorized** group. With no `FOPF` (or the Uncategorized name), the entry stays in its folder. With no `FOPO`, the entry keeps its order in the same folder. A move to another folder clears the old order.
 - **Copy Entry** and `fm-object-clip-cli restore` put the FileMaker class only, not the name, the folder or the order.
 
@@ -92,7 +93,6 @@ If a tool sets the data slowly, with a pause between the calls, the capture can 
 - A drag in the app gives each entry of the group a new order. See [The order in a folder](Folders#the-order-in-a-folder).
 
 In the files, the order is the field `position`, which starts at 0. `FOPO` 1 is `position` 0. The JSON of the command-line tool shows the order as `order`, which starts at 1. See [History Files](History-Files#the-files).
-- The rule for the Uncategorized name is for the clipboard only. `fm-object-clip-cli add --folder Uncategorized` makes a folder with that name, as before.
 
 ## Portal check for layout objects
 

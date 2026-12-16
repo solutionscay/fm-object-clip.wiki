@@ -40,7 +40,7 @@ For layout objects that fail the portal check, **Copy Entry** asks first. **Canc
 
 ## Rename an entry
 
-Without a name, the app makes a title from the XML. For a script, the title is the first comment that has text, and the number of steps.
+Without a name, the app makes a title from the XML. For whole scripts, the title is the name of the first script, and the number of other scripts if there are more. For script steps, the title is the first comment that has text, and the number of steps. If no comment has text, the app uses a step in place of the comment.
 
 To give an entry a name, select **File** > **Rename…** (Cmd+R), or double-click the title on the right side. To go back to the automatic title, delete the name. The name does not change the XML.
 

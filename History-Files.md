@@ -39,6 +39,9 @@ A test history in another folder is possible: start the app with `-HistoryFolder
   - the XML declaration
   - the whitespace between elements
   - the order of the attributes
+  - extra spaces and line breaks in the value of an attribute
+  - comments
+  - the form of text (CDATA or plain text)
   - character references
   - the form of empty elements (`<a/>` or `<a></a>`)
 - FileMaker Pro can put one script on the clipboard two times, a few seconds apart. First it puts compact XML. Then it puts pretty-printed XML with a declaration and a text flavor. The two captures give one entry.

@@ -9,7 +9,7 @@ Use folders to keep the entries of one project or one topic together. Folders ar
 - **Change the order of the folders:** drag a folder row up or down. A line shows where the folder goes. You can also select a folder and select **File** > **Move Folder Up** or **Move Folder Down**, or use the same items on the right-click menu of the folder. The **Uncategorized** group always stays last.
 - **Rename or delete a folder:** right-click the folder row, or select it and use **File** > **Rename Folder…** or **Delete Folder…**. The app asks before it deletes the folder (see [Settings](Settings) to stop the question). When you delete a folder, its entries go to the **Uncategorized** group. The app does not delete them. The entries of an archived folder stay in the archive.
 - **Archive a folder:** right-click the folder row and select **Archive Folder**, or select it and select **File** > **Archive Folder**. See [Archive](Archive).
-- **Open or close a folder:** click the folder row. The app keeps the open folders between launches.
+- **Open or close a folder:** click the folder row. While a type filter or a search is active, the folders stay open. The app keeps the open folders between launches.
 
 To undo a folder move or a folder delete, select **Edit** > **Undo** (Cmd+Z). The Undo puts a deleted folder back at its place, with its entries.
 
