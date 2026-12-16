@@ -2,18 +2,19 @@ This page tells how to copy objects into the app, paste them again, and rename a
 
 ## Copy objects in FileMaker Pro
 
-Keep the app open. In FileMaker Pro, copy objects as usual with Cmd+C. For example, copy script steps in the Script Workspace, tables or fields in **Manage Database**, or objects on a layout in Layout mode. The app adds each copy to its history.
+Keep the app open. In FileMaker Pro, copy objects as usual with Cmd+C. For example, copy scripts or script steps in the Script Workspace, tables or fields in **Manage Database**, or objects on a layout in Layout mode. The app adds each copy to its history.
 
 The app captures these types:
 
 | Type in the app | What you copied in FileMaker Pro |
 |---|---|
-| Scripts | Script steps |
+| Scripts | Whole scripts and script folders |
+| Script Steps | Script steps |
 | Tables | Tables |
 | Fields | Fields |
 | Layout | Layout objects |
 
-The app does not capture plain text or other FileMaker clipboard types, for example custom functions (`XMFN`), the older layout type `XMLO`, whole scripts or value lists.
+The app does not capture plain text or other FileMaker clipboard types, for example custom functions (`XMFN`), the older layout type `XMLO`, or value lists.
 
 A copy is in the history 0.4 to 0.8 seconds after Cmd+C.
 
@@ -29,7 +30,7 @@ When you close the window, the app continues to keep your copies. To open the wi
 
 ## Paste an object again
 
-1. In the app, double-click the entry. Or select it and press Return, select **File** > **Copy Entry** (Cmd+C), or right-click it and select **Copy Script Steps**, **Copy Tables**, **Copy Fields** or **Copy Layout Objects**.
+1. In the app, double-click the entry. Or select it and press Return, select **File** > **Copy Entry** (Cmd+C), or right-click it and select **Copy Script**, **Copy Script Steps**, **Copy Tables**, **Copy Fields** or **Copy Layout Objects**.
 2. The row shows a green check mark and "Copied" for about 1 second.
 3. In FileMaker Pro, go to the place for the object (for example, the Script Workspace) and press Cmd+V.
 

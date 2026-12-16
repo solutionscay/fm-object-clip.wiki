@@ -20,7 +20,7 @@ To get entries back that you deleted yourself, select **Edit** > **Undo** (Cmd+Z
 
 ## Why did a copy not make a new entry?
 
-If you copy the same object again, the app does not make a second entry. It gives the old entry the new time. In a group that shows the newest entry first, the entry moves to the top. The app also does not capture plain text or other FileMaker clipboard types, for example custom functions (`XMFN`), the older layout type `XMLO`, whole scripts or value lists. See [Usage Guide](Usage-Guide#copy-objects-in-filemaker-pro).
+If you copy the same object again, the app does not make a second entry. It gives the old entry the new time. In a group that shows the newest entry first, the entry moves to the top. The app also does not capture plain text or other FileMaker clipboard types, for example custom functions (`XMFN`), the older layout type `XMLO`, or value lists. See [Usage Guide](Usage-Guide#copy-objects-in-filemaker-pro).
 
 ## Why is a new copy at the bottom of a folder?
 
@@ -49,7 +49,7 @@ For layout objects with a portal, the app checks that each portal child is in th
 ## Limits
 
 - The app is for macOS only. FileMaker Pro for Windows uses different clipboard formats.
-- The app captures only 4 types: script steps, tables, fields and layout objects.
+- The app captures only 5 types: whole scripts, script steps, tables, fields and layout objects.
 - You cannot change the XML in the app.
 - For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, **Copy Entry** asks before it copies.
 - The app does not paste into FileMaker Pro. You press Cmd+V.

@@ -1,6 +1,6 @@
 fm-object-clip is a clipboard history for FileMaker Pro objects on macOS.
 
-When you copy script steps, tables, fields or layout objects in FileMaker Pro, the app keeps a copy. You can give the copies names, sort them into folders, and drag them into the order that you want. Later, you select a copy in the app, the app puts it on the clipboard again, and you paste it in FileMaker Pro with Cmd+V.
+When you copy scripts, script steps, tables, fields or layout objects in FileMaker Pro, the app keeps a copy. You can give the copies names, sort them into folders, and drag them into the order that you want. Later, you select a copy in the app, the app puts it on the clipboard again, and you paste it in FileMaker Pro with Cmd+V.
 
 Use it to keep the script steps, fields and layout objects that you use again in many solutions, or to move objects from one file to another without losing them when you copy something else.
 

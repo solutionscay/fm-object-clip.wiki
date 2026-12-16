@@ -6,12 +6,22 @@ The app checks the clipboard (`NSPasteboard.changeCount`) every 0.4 seconds, bec
 
 | Class | Objects | Label in the app |
 |---|---|---|
-| `XMSS` | Script steps | Scripts |
+| `XMSC` | Whole scripts and script folders | Scripts |
+| `XMSS` | Script steps | Script Steps |
 | `XMTB` | Tables | Tables |
 | `XMFD` | Fields | Fields |
 | `XML2` | Layout objects | Layout |
 
-The pasteboard type of a class is `CorePasteboardFlavorType 0x` followed by the hex of the 4 ASCII letters. For example, the type of `XMSS` is `CorePasteboardFlavorType 0x584D5353`.
+The pasteboard type of a class is `CorePasteboardFlavorType 0x` followed by the hex of the 4 ASCII letters. For example, the type of `XMSS` is `CorePasteboardFlavorType 0x584D5353`, and the type of `XMSC` is `CorePasteboardFlavorType 0x584D5343`.
+
+### Whole scripts and script steps
+
+`XMSC` and `XMSS` are different classes. Both have the root element `<fmxmlsnippet type="FMObjectList">`, but the elements in it are different:
+
+- `XMSC` is for whole scripts, from the script list of the Script Workspace. The elements are `Script`, or `Group` for a script folder. The steps are in the `Script` elements. Paste it in the script list.
+- `XMSS` is for steps, from the step editor. The elements are `Step`, with no `Script` around them. Paste it in the step editor.
+
+In the list, the badges are **Script** for `XMSC` and **Steps** for `XMSS`. The **Scripts** filter shows both. FMObjectClip 1.2.6 and later capture `XMSC`. See [History Files](History-Files#whole-scripts-and-earlier-versions) before you share a history with an earlier version.
 
 ## Name, folder and order from the clipboard
 

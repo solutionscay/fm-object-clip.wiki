@@ -14,9 +14,9 @@ A test history in another folder is possible: start the app with `-HistoryFolder
 | Field | Value |
 |---|---|
 | `id` | An id that is different for each entry. It is also the name of the `.xml` file. |
-| `class` | `XMSS`, `XMTB`, `XMFD` or `XML2` |
+| `class` | `XMSC` (whole scripts), `XMSS` (script steps), `XMTB`, `XMFD` or `XML2` |
 | `time` | The time of the capture, in ISO 8601 |
-| `title` | A short name from the XML. For a script: the first comment that has text, and the count of steps. If no comment has text, the first step that does something (not `Set Error Capture`, `Allow User Abort`, `Freeze Window` or `Enter Browse Mode`), as a short preview. |
+| `title` | A short name from the XML. For whole scripts (`XMSC`): the name of the first script, and `+ N more` if there are more scripts. For script steps (`XMSS`): the first comment that has text, and the count of steps. If no comment has text, the first step that does something (not `Set Error Capture`, `Allow User Abort`, `Freeze Window` or `Enter Browse Mode`), as a short preview. |
 | `titleVersion` | The version of the title rules. When the rules change, the app or the CLI makes the title again one time for each entry. |
 | `sha256` | The hash of the data |
 | `source` | `clipboard`, or `cli` for an entry from `fm-object-clip-cli add` |
@@ -44,6 +44,18 @@ A test history in another folder is possible: start the app with `-HistoryFolder
 - FileMaker Pro can put one script on the clipboard two times, a few seconds apart. First it puts compact XML. Then it puts pretty-printed XML with a declaration and a text flavor. The two captures give one entry.
 
 The files are plain XML and JSON. Scripts and agents can read them without the app.
+
+### Whole scripts and earlier versions
+
+**WARNING: FMObjectClip 1.2.5 and older cannot open a history that contains whole-script clips. Update every Mac that shares a history.**
+
+Those versions do not know the class `XMSC`. One `XMSC` entry in `index.json`, also an archived one, stops them from reading the full file:
+
+- **The app is already open:** it keeps showing the entries that it read before, with no message about the change. It cannot keep new copies: it shows an error when you copy script steps, tables, fields or layout objects, and ignores whole scripts.
+- **You open the app:** it shows the error "Cannot open the history" and an empty list. It does not watch the clipboard, so it does not capture copies.
+- **The command-line tool:** a command that opens the history stops with exit code 1.
+
+The old version does not change or delete the entries. Version 1.2.6 and later can open the history.
 
 ## Backup file format
 
