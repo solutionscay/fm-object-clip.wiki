@@ -1,16 +1,18 @@
-`fm-object-clip-cli` reads and changes the same history as the app. You can also use it to write and validate FileMaker snippets. This page covers FMObjectClip 1.2.7.
+`fmclip` reads and changes the same history as the app. You can also use it to write and validate FileMaker snippets. This page covers FMObjectClip 1.2.8.
+
+In 1.2.8, `fm-object-clip-cli` still works as an alias for `fmclip`. It writes one warning line to stderr. Both names give identical stdout and the same exit code. A later release will remove the alias.
 
 ## Run the tool
 
-The tool is inside the app. If you installed the app in `/Applications`, run these commands in Terminal. They work even when the tool is outside your `PATH`.
+The app includes `FMObjectClip.app/Contents/MacOS/fmclip`. If you installed the app in `/Applications`, run these commands in Terminal to add its tools to your current session and list the first five clips.
 
 ```bash
-CLI=/Applications/FMObjectClip.app/Contents/MacOS/fm-object-clip-cli
-"$CLI" --help
-"$CLI" list --limit 5
+export PATH="/Applications/FMObjectClip.app/Contents/MacOS:$PATH"
+fmclip --help
+fmclip list --limit 5
 ```
 
-Set `CLI` again in each new terminal session. If you installed the app elsewhere, change the path. If you built it from source, the build script also puts the tool in `build/bin/fm-object-clip-cli` (see [Install](https://github.com/solutionscay/fm-object-clip/wiki/Install)).
+Run the `export` command again in each new terminal session. If you installed the app elsewhere, change the path. If you built it from source, the build script also puts the tool in `build/bin/fmclip` (see [Install](https://github.com/solutionscay/fm-object-clip/wiki/Install)).
 
 ## Write a FileMaker snippet
 
@@ -24,30 +26,30 @@ Use the same class for `skeleton`, `validate` and `add`. The class tells FileMak
 | `XMFD` | `Fields` | Fields |
 | `XML2` | `Layout` | Layout objects |
 
-The tool keeps whole scripts and script steps apart: `--class XMSC` and `--class XMSS` never match each other's entries. The **Scripts** filter in the app shows both.
+`fmclip` keeps whole scripts and script steps apart: `--class XMSC` and `--class XMSS` never match each other's entries. The **Scripts** filter in the app shows both.
 
 To save a single Beep step, run the following commands in a folder where you can create `beep.xml`. The `>` operator overwrites an existing file.
 
 ```bash
-"$CLI" steps --search Beep
-"$CLI" example-step Beep --template > beep.xml
-"$CLI" validate beep.xml --class XMSS &&
-  "$CLI" add beep.xml --class XMSS --name "Beep step" --folder "Examples"
+fmclip steps --search Beep
+fmclip example-step Beep --template > beep.xml
+fmclip validate beep.xml --class XMSS &&
+  fmclip add beep.xml --class XMSS --name "Beep step" --folder "Examples"
 ```
 
 For a whole script, start with a script skeleton. Edit `script.xml` before validation if you want to change the script name or steps.
 
 ```bash
-"$CLI" skeleton XMSC > script.xml
-"$CLI" validate script.xml --class XMSC &&
-  "$CLI" add script.xml --class XMSC --name "Example script" --folder "Examples"
+fmclip skeleton XMSC > script.xml
+fmclip validate script.xml --class XMSC &&
+  fmclip add script.xml --class XMSC --name "Example script" --folder "Examples"
 ```
 
 `validate` checks the file without saving it. In these examples, `&&` runs `add` only if validation finds no errors. Warnings do not stop `add`. `add` saves the entry in history. Use `restore` to put it on the clipboard.
 
 ## Safe while the app runs
 
-The app and the tool can change the history at the same time. Each change locks the history (the file `.lock` in the history folder), reads the latest `index.json` and `folders.json`, and writes the files atomically. The app reloads the history after the files change.
+The app and `fmclip` can change the history at the same time. Each change locks the history (the file `.lock` in the history folder), reads the latest `index.json` and `folders.json`, and writes the files atomically. The app reloads the history after the files change.
 
 ## Select an entry
 
@@ -180,7 +182,7 @@ A folder is `{"name", "count", "archived"}`. `folder rename` also gives `oldName
 | 2 | Bad usage, for example an unknown command or class, or a clip number that is not a positive integer |
 | 3 | Not found: an entry, a folder, a clip number or a file |
 
-The tool writes errors to stderr.
+`fmclip` writes errors to stderr.
 
 ## Examples
 
@@ -194,21 +196,21 @@ Before you run them:
 - Use a path for the backup file where no file exists.
 
 ```bash
-CLI=/Applications/FMObjectClip.app/Contents/MacOS/fm-object-clip-cli
-"$CLI" list --folder "Project A" --json
-"$CLI" list --archived
-"$CLI" find-name "invoice"
-"$CLI" find-text "Contacts::Email" --class XMSS
-"$CLI" show --folder "Project A" 2
-"$CLI" xml --no-folder 3 > fields.xml
-"$CLI" restore --folder "Project A" 2
-"$CLI" restore 20261120-180123-0f558176
-"$CLI" move 20261120-180123-0f558176 "Project A"
-"$CLI" folder new "Project B"
-"$CLI" add contacts-fields.xml --class XMFD --name "Contact fields" --folder "Project A" --order 1
-"$CLI" archive 20261120-180123-0f558176
-"$CLI" folder archive "Project B"
-"$CLI" settings set uncategorized-limit 1000
-"$CLI" backup ~/Desktop/fm-object-clip-backup.json
-"$CLI" import-backup ~/Desktop/fm-object-clip-backup.json --json
+export PATH="/Applications/FMObjectClip.app/Contents/MacOS:$PATH"
+fmclip list --folder "Project A" --json
+fmclip list --archived
+fmclip find-name "invoice"
+fmclip find-text "Contacts::Email" --class XMSS
+fmclip show --folder "Project A" 2
+fmclip xml --no-folder 3 > fields.xml
+fmclip restore --folder "Project A" 2
+fmclip restore 20261120-180123-0f558176
+fmclip move 20261120-180123-0f558176 "Project A"
+fmclip folder new "Project B"
+fmclip add contacts-fields.xml --class XMFD --name "Contact fields" --folder "Project A" --order 1
+fmclip archive 20261120-180123-0f558176
+fmclip folder archive "Project B"
+fmclip settings set uncategorized-limit 1000
+fmclip backup fm-object-clip-backup.json
+fmclip import-backup fm-object-clip-backup.json --json
 ```

@@ -41,7 +41,7 @@ In a folder where no entry has a sort order:
 
 The **Uncategorized** group uses the same rules, but it does not sort by name: with no sort order, the newest entry is at the top.
 
-A tool or a script can also set the sort order of a new entry, with the clipboard class `FOPO` or with `fm-object-clip-cli add --order N`. The sort order does not change the name. See [What the order does](Clipboard-Format#what-the-order-does).
+A tool or a script can also set the sort order of a new entry, with the clipboard class `FOPO` or with `fmclip add --order N`. The sort order does not change the name. See [What the order does](Clipboard-Format#what-the-order-does).
 
 ## Clip numbers
 
@@ -52,7 +52,7 @@ Each entry row shows a number: the place of the entry in its folder now. The fir
 - In the archive view, each folder has its own numbers for its archived entries.
 - The number is not part of the name. It does not change the name or the XML.
 
-The command-line tool uses the same numbers, for example `fm-object-clip-cli restore --folder Invoicing 2`. See [Command-Line Tool](Command-Line-Tool#select-an-entry).
+`fmclip` uses the same numbers, for example `fmclip restore --folder Invoicing 2`. See [Command-Line Tool](Command-Line-Tool#select-an-entry).
 
 ## The Uncategorized group
 

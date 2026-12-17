@@ -29,7 +29,7 @@ The script puts the app in `build/FMObjectClip.app`. Git ignores `build/`.
 
 ## The command-line tool
 
-The command-line tool is inside the app at `FMObjectClip.app/Contents/MacOS/fm-object-clip-cli`. The build script also puts it in `build/bin/fm-object-clip-cli`. See [Command-Line Tool](Command-Line-Tool).
+The command-line tool `fmclip` is inside the app at `FMObjectClip.app/Contents/MacOS/fmclip`. The build script also puts it in `build/bin/fmclip`. See [Command-Line Tool](Command-Line-Tool).
 
 ## Update
 

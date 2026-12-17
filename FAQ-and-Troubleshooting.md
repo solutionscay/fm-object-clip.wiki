@@ -44,7 +44,7 @@ No. The XML view is for display only. **Copy Entry** and **Save As…** always u
 
 ## Copy Entry asks before it copies a layout object
 
-For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, **Copy Entry** asks before it copies. **Cancel** leaves the clipboard as it was. **Copy Anyway** copies the entry. See [the portal check](Command-Line-Tool#portal-check).
+For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, **Copy Entry** asks before it copies. **Cancel** leaves the clipboard as it was. **Copy Anyway** copies the entry. See how [`fmclip` checks portal objects](Command-Line-Tool#portal-check).
 
 ## Limits
 

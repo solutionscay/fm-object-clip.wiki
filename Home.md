@@ -24,7 +24,7 @@ fm-object-clip keeps only FileMaker objects. It never keeps plain text, and no s
 
 ## For scripts, agents and tool authors
 
-- [Command-Line Tool](https://github.com/solutionscay/fm-object-clip/wiki/Command-Line-Tool): read and change the history from a terminal, a script or an agent.
+- [fmclip command-line tool](https://github.com/solutionscay/fm-object-clip/wiki/Command-Line-Tool): read and change the history from a terminal, a script or an agent.
 - [History Files](https://github.com/solutionscay/fm-object-clip/wiki/History-Files): the file format of the history and of a backup.
 - [Clipboard Format](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format): how a tool puts FileMaker objects on the clipboard, with a name, a folder and a sort order.
 

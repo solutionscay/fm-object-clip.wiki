@@ -42,4 +42,4 @@ This section has the buttons **Back Up History…** and **Restore from Backup…
 
 The app keeps the appearance, the group name and the limit in `settings.json` in the history folder. See [History Files](History-Files). **Ask before delete**, the automatic update check and the recent folders of **Move to Folder** are preferences of the app on this Mac. They are not in `settings.json` or in a backup.
 
-The command-line tool can also show and change the settings in `settings.json`: `fm-object-clip-cli settings` and `fm-object-clip-cli settings set KEY VALUE`. A lower limit from the tool deletes the oldest uncategorized entries at once, with no question. See [Command-Line Tool](Command-Line-Tool#commands).
+Use `fmclip settings` to show the settings in `settings.json`. Use `fmclip settings set KEY VALUE` to change a setting. A lower limit from the tool deletes the oldest uncategorized entries at once, with no question. See [Command-Line Tool](Command-Line-Tool#commands).

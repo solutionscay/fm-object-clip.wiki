@@ -33,7 +33,7 @@ A tool that puts FileMaker objects on the clipboard can add three more classes. 
 | `FOPF` | `CorePasteboardFlavorType 0x464F5046` | The folder of the entry |
 | `FOPO` | `CorePasteboardFlavorType 0x464F504F` | The sort order of the entry in its folder: a positive integer |
 
-Each class is optional. The app capture, `fm-object-clip-cli watch` and `fm-object-clip-cli info` read them. `fm-object-clip-cli add --order N` sets the same sort order as `FOPO`.
+Each class is optional. The app capture, `fmclip watch` and `fmclip info` read them. `fmclip add --order N` sets the same sort order as `FOPO`.
 
 ### Write all the classes in one clipboard write
 
@@ -79,9 +79,9 @@ If a tool sets the data slowly, with a pause between the calls, the capture can 
 - If the folder does not exist, the app makes it. The match with an existing folder ignores case: `project a` goes into `Project A`.
 - An entry with a folder is not in the **Uncategorized** group, so it does not count for the Uncategorized limit, and the app never deletes it for the limit. An entry with no `FOPF` goes to the **Uncategorized** group and counts. It can make the app delete the oldest uncategorized entry.
 - A folder value that is the name of the Uncategorized group is the same as no folder. The app compares it with the name in Settings and with the default name "Uncategorized", and ignores case. So no folder named "Uncategorized" is made. The exception: if you made a folder with that name yourself, the entry goes into that folder.
-- The rule for the Uncategorized name is for the clipboard only. `fm-object-clip-cli add --folder Uncategorized` makes a folder with that name.
+- The rule for the Uncategorized name is for the clipboard only. `fmclip add --folder Uncategorized` makes a folder with that name.
 - If the class and the XML are the same as an entry, the app does not make a new entry. It gives that entry the time of the new capture, and a new name, a new folder or a new order replaces the old one. With a folder, the entry leaves the **Uncategorized** group. With no `FOPF` (or the Uncategorized name), the entry stays in its folder. With no `FOPO`, the entry keeps its order in the same folder. A move to another folder clears the old order.
-- **Copy Entry** and `fm-object-clip-cli restore` put the FileMaker class only, not the name, the folder or the order.
+- **Copy Entry** and `fmclip restore` put the FileMaker class only, not the name, the folder or the order.
 
 ### What the order does
 
@@ -92,8 +92,8 @@ If a tool sets the data slowly, with a pause between the calls, the capture can 
 - The clip number is the place of the entry in its group: 1, 2, 3 and so on. So two entries with the orders `10` and `20`, and no other entries with an order, show as clip 1 and clip 2.
 - A drag in the app gives each entry of the group a new order. See [The order in a folder](Folders#the-order-in-a-folder).
 
-In the files, the order is the field `position`, which starts at 0. `FOPO` 1 is `position` 0. The JSON of the command-line tool shows the order as `order`, which starts at 1. See [History Files](History-Files#the-files).
+In the files, the order is the field `position`, which starts at 0. `FOPO` 1 is `position` 0. The JSON from `fmclip` shows the order as `order`, which starts at 1. See [History Files](History-Files#the-files).
 
 ## Portal check for layout objects
 
-For layout objects (`XML2`), the app and the command-line tool check that each portal child is in the first portal row. If a portal child is not in the first row, a capture keeps the entry and shows a warning, and `add` and `restore` stop unless you give `--force`. See [the portal check](Command-Line-Tool#portal-check) for the rules.
+For layout objects (`XML2`), the app and `fmclip` check that each portal child is in the first portal row. If a portal child is not in the first row, a capture keeps the entry and shows a warning, and `add` and `restore` stop unless you give `--force`. See [the portal check](Command-Line-Tool#portal-check) for the rules.

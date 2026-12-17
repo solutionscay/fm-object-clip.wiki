@@ -19,7 +19,7 @@ To see the safety backups, click **Show in Finder** in **Settings** > **Backup**
 
 ## From the command line
 
-The command-line tool has the same operations: `backup FILE` and `import-backup FILE [--replace]`. See [Command-Line Tool](Command-Line-Tool#commands).
+Use `fmclip backup FILE` to save a backup. Use `fmclip import-backup FILE [--replace]` to restore it. See [Command-Line Tool](Command-Line-Tool#commands).
 
 ## The file format
 

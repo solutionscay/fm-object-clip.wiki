@@ -31,6 +31,6 @@ When entries go back to the **Uncategorized** group, the limit can delete the ol
 
 - **Settings** > **Archive** shows the number of archived folders and entries, and the button **Show the Archive**.
 - A backup has the archived entries and the archived folders. See [Backup and Restore](Backup-and-Restore).
-- The command-line tool has `archive`, `unarchive`, `folder archive`, `folder unarchive` and `list --archived`. See [Command-Line Tool](Command-Line-Tool#commands).
+- Use `fmclip` with `archive`, `unarchive`, `folder archive`, `folder unarchive` and `list --archived`. See [Command-Line Tool](Command-Line-Tool#commands).
 
 NOTE: Versions before v1.1.1 do not know about the archive, and their limit can delete archived entries. After you use the archive, do not go back to an earlier version.

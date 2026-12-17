@@ -12,7 +12,7 @@
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 
 **Scripts and tools**
-- [Command-Line Tool](Command-Line-Tool)
+- [fmclip command-line tool](Command-Line-Tool)
 - [History Files](History-Files)
 - [Clipboard Format](Clipboard-Format)
 

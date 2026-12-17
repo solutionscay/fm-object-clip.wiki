@@ -26,7 +26,7 @@ If a [type filter or a search](Find-and-Show-XML#find-an-entry) is active and th
 
 A tool that puts FileMaker objects on the clipboard can also give the entry a name, a folder and a sort order. See [Clipboard Format](Clipboard-Format#name-folder-and-order-from-the-clipboard).
 
-For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, the app keeps the entry as FileMaker Pro wrote it and shows a warning. See [the portal check](Command-Line-Tool#portal-check).
+For layout objects with a portal, the app checks that each portal child is in the first portal row. If it is not, the app keeps the entry as FileMaker Pro wrote it and shows a warning. See how [`fmclip` checks portal objects](Command-Line-Tool#portal-check).
 
 When you close the window, the app continues to keep your copies. To open the window again, click the app in the Dock, or select **Window** > **History Window** (Cmd+0). To stop the app, press Cmd+Q.
 
