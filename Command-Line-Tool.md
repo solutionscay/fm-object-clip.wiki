@@ -1,4 +1,4 @@
-`fmclip` reads and changes the same history as the app. You can also use it to write and validate FileMaker snippets. This page covers FMObjectClip 1.2.8.
+`fmclip` reads and changes the same history as the app. You can also use it to write and validate FileMaker snippets. This page covers FMObjectClip 1.2.8, and the clip notes of 1.2.11.
 
 In 1.2.8, `fm-object-clip-cli` still works as an alias for `fmclip`. It writes one warning line to stderr. Both names give identical stdout and the same exit code. A later release will remove the alias.
 
@@ -53,7 +53,7 @@ The app and `fmclip` can change the history at the same time. Each change locks 
 
 ## Select an entry
 
-`show`, `xml` and `restore` take `CLIP`. `CLIP` is one of these:
+`show`, `xml`, `restore` and `note` take `CLIP`. `CLIP` is one of these:
 
 - `ID`: the id of the entry, from `list`. The id of an entry does not change.
 - `--folder NAME N`: clip `N` in the folder `NAME`. Clip 1 is the first entry of the folder.
@@ -75,16 +75,19 @@ Use `--history DIR` to work with a separate history folder. The default is the [
 | `skeleton CLASS` or `skeleton --class CLASS` | Writes starter XML for the selected [object class](#write-a-filemaker-snippet) to stdout. |
 | `example-step NAME [--template]` | Writes XML for the newest clean example in history, or a built-in template if none is available. `--template` skips history. The source and guidance go to stderr so you can redirect the XML to a file. |
 | `validate FILE.xml --class C` | Checks the snippet against the selected class and reports errors and warnings. Errors give exit code 1. Warnings alone give exit code 0. For `XMSC`, it checks only the `fmxmlsnippet` wrapper and that the top-level objects are `Script` or `Group` elements, not the steps in the scripts. For `XML2`, it does not do the [portal check](#portal-check). `add` does that check after validation. |
-| `list [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--search TEXT] [--limit N]` | The entries, in the order of the list in the app: the folders in their order, then the **Uncategorized** group. The default is the active entries. `--archived` gives the archived entries: the archived folders first, then the other folders that have archived entries, then the **Uncategorized** group. `--search TEXT` looks in the name, the automatic title and the XML, the same as `find-text`. The filters do not change the clip numbers. `--limit N` gives the first `N` entries. |
-| `find-name TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries whose shown name contains `TEXT`: the name of the entry, or its automatic title if it has no name. The search is not case-sensitive and finds a part of the name. It is the same search as the search field in the app. It does not look in the XML. The output is the same as for `list`. |
-| `find-text TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries that contain `TEXT` in the name, the automatic title or the XML. The search is not case-sensitive. The output is the same as for `list`. |
+| `list [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--search TEXT] [--limit N]` | The entries, in the order of the list in the app: the folders in their order, then the **Uncategorized** group. The default is the active entries. `--archived` gives the archived entries: the archived folders first, then the other folders that have archived entries, then the **Uncategorized** group. `--search TEXT` looks in the name, the automatic title, the note and the XML, the same as `find-text`. The filters do not change the clip numbers. `--limit N` gives the first `N` entries. |
+| `find-name TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries whose shown name contains `TEXT`: the name of the entry, or its automatic title if it has no name. The search is not case-sensitive and finds a part of the name. It does not look in the notes or in the XML. The search field in the app looks in the shown name and in the note. The output is the same as for `list`. |
+| `find-text TEXT [--folder NAME \| --no-folder] [--active \| --archived] [--class C] [--limit N]` | The entries that contain `TEXT` in the name, the automatic title, the note or the XML. The search is not case-sensitive. The output is the same as for `list`. |
 | `show CLIP` | The data of one entry. |
 | `xml CLIP` | The stored XML bytes, to stdout. |
 | `folders` | The folders, in the order of the list, and the number of entries in each. An archived folder has the word `archived`. |
 | `info` | The FileMaker objects on the clipboard now, with the name, the folder and the order from `FOPN`, `FOPF` and `FOPO` if the clipboard has them. |
-| `add FILE.xml --class C [--name NAME] [--folder NAME] [--order N] [--force]` | Validates the snippet before saving it. Errors stop the add with exit code 1. Warnings go to stderr, and the add continues. `--force` skips both snippet validation and the XML2 portal check. If an entry of the same class has the same bytes or the same canonical XML, the tool makes no new entry. It updates the time of that entry, takes the entry and its destination folder out of the archive, and sets the name, the folder and the order that you give. The values that you do not give stay the same, but a move to another folder clears the order unless you give `--order`. `--order N` sets the sort order in the folder, the same as `FOPO` (see [What the order does](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format#what-the-order-does)). `N` must be a positive integer. For `XML2`, the tool does the [portal check](#portal-check) first. |
+| `add FILE.xml --class C [--name NAME] [--note TEXT\|-] [--folder NAME] [--order N] [--force]` | Validates the snippet before saving it. Errors stop the add with exit code 1. Warnings go to stderr, and the add continues. `--force` skips both snippet validation and the XML2 portal check. If an entry of the same class has the same bytes or the same canonical XML, the tool makes no new entry. It updates the time of that entry, takes the entry and its destination folder out of the archive, and sets the name, the folder and the order that you give. The values that you do not give stay the same, but a move to another folder clears the order unless you give `--order`. `--order N` sets the sort order in the folder, the same as `FOPO` (see [What the order does](https://github.com/solutionscay/fm-object-clip/wiki/Clipboard-Format#what-the-order-does)). `N` must be a positive integer. `--note TEXT` (or `--note -`, which reads stdin) adds a note if the entry has none. For `XML2`, the tool does the [portal check](#portal-check) first. |
 | `restore CLIP [--force]` | Puts the entry on the clipboard with its class. The entry keeps its time and its place. For `XML2`, the tool does the [portal check](#portal-check) first. |
 | `rename ID NAME` | Gives the entry a name. `""` gives the automatic title again. |
+| `note CLIP [--] TEXT` | Sets the note of an entry. The note can have more than one line. `""` removes it. Use `--` before a text that starts with `-`. |
+| `note CLIP -` | Reads the note from stdin, as UTF-8 text. |
+| `note CLIP --clear` | Removes the note. `--clear` takes no value. |
 | `move ID FOLDER` | Moves the entry to the folder. The tool makes the folder if necessary. A move to another folder clears the order of the entry. |
 | `move ID --no-folder` | Takes the entry out of its folder. It goes to the uncategorized group. |
 | `delete ID [ID ...]` | Deletes the entries. If an ID does not exist, the tool deletes nothing. |
@@ -99,7 +102,7 @@ Use `--history DIR` to work with a separate history folder. The default is the [
 | `settings` | Shows the settings. |
 | `settings set KEY VALUE` | Sets one setting. `KEY` is `appearance` (`system`, `light` or `dark`), `uncategorized-name` (text), or `uncategorized-limit` (10 to 100000). A lower limit deletes the oldest uncategorized entries at once, with no question. If it deletes entries, the tool shows how many. A bad key or value gives exit code 2. |
 | `backup FILE [--force]` | Writes the full history to one backup file (see [Backup](https://github.com/solutionscay/fm-object-clip/wiki/History-Files#backup-file-format)). The tool does not overwrite a file that exists, except with `--force`. |
-| `import-backup FILE` | Merge: adds the entries of the backup that are not in the history, and the missing folders. The settings do not change. |
+| `import-backup FILE` | Merge: adds the entries of the backup that are not in the history, and the missing folders. The settings do not change. If an entry is already in the history, the note from the backup fills only a missing note. |
 | `import-backup FILE --replace` | Replace: replaces the full history and the settings with the backup. First, the tool saves the current history to the `backups` folder next to the history folder. |
 | `watch` | Adds new FileMaker objects to the history, without the app. It captures each new clipboard contents after the contents settle. It does not capture what is on the clipboard when it starts. With `--json`, it writes one JSON object on one line for each captured entry. If a layout object fails the [portal check](#portal-check), the tool keeps it and writes a warning to stderr. Press Ctrl+C to stop. |
 | `help`, `--help` | Shows the help. |
@@ -119,6 +122,8 @@ For `--class`, use `XMSC`, `XMSS`, `XMTB`, `XMFD` or `XML2`. `--order` is permit
 7. the clip number
 
 For these three commands, the clip number is always the last field. `add`, `rename` and `move` write the fields 1 to 5 for the entry. `archive` writes fields 1 to 6. `unarchive` writes fields 1 to 5. If the entry leaves an archived folder, `unarchive` adds a sixth field, for example `moved to Uncategorized (the folder Project A stays archived)`.
+
+The text output does not show the note. Use `--json` to see it.
 
 ## Portal check
 
@@ -158,6 +163,7 @@ History commands can return one entry or a list of entries. `delete` gives the d
 | `title` | The title that the app shows: the name, else the automatic title |
 | `autoTitle` | The title from the XML |
 | `name` | The name, or `null` |
+| `note` | The note, or `null` |
 | `folder` | The folder, or `null` |
 | `order` | The sort order in the folder, from 1, or `null`. It is the `position` of the index plus 1. It is not the clip number. |
 | `number` | The clip number: the place in the folder now, from 1. Returned by `list`, `find-name`, `find-text`, `show` and `restore`. |
@@ -186,7 +192,7 @@ A folder is `{"name", "count", "archived"}`. `folder rename` also gives `oldName
 
 ## Examples
 
-These are separate examples, not one script to run from top to bottom. `move`, `folder`, `add`, `archive`, `settings set` and `import-backup` change your history. `restore` replaces the contents of the clipboard. `settings set uncategorized-limit` can delete entries.
+These are separate examples, not one script to run from top to bottom. `note`, `move`, `folder`, `add`, `archive`, `settings set` and `import-backup` change your history. `restore` replaces the contents of the clipboard. `settings set uncategorized-limit` can delete entries.
 
 Before you run them:
 
@@ -205,6 +211,8 @@ fmclip show --folder "Project A" 2
 fmclip xml --no-folder 3 > fields.xml
 fmclip restore --folder "Project A" 2
 fmclip restore 20261120-180123-0f558176
+fmclip note 20261120-180123-0f558176 "Needs the Log table."
+fmclip note 20261120-180123-0f558176 --clear
 fmclip move 20261120-180123-0f558176 "Project A"
 fmclip folder new "Project B"
 fmclip add contacts-fields.xml --class XMFD --name "Contact fields" --folder "Project A" --order 1

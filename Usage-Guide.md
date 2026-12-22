@@ -48,6 +48,20 @@ To give an entry a name, select **File** > **Rename…** (Cmd+R), or double-clic
 
 To copy the title as text, click the copy icon to the left of the title on the right side, or right-click the entry and select **Copy Name**. The app does not keep plain text, so this does not make an entry. Without a name, the app copies the automatic title.
 
+## Add a note to a clip
+
+In version 1.2.11 and later, a clip can have a note, for example how to paste it or what it needs.
+
+1. Select the clip.
+2. Select **Edit Info…** and type in **Note**. Return makes a new line.
+3. Press Cmd+Return to save.
+
+The note shows above the code. A long note shows 3 lines. Click **Show more** to read all of it. To change the note, double-click it, or click the pencil that shows when the pointer is on it. To remove the note, delete the text.
+
+A clip with a note has a note icon in the list. The search in the app also finds text in notes.
+
+To set notes from a script, use [`fmclip note`](https://github.com/solutionscay/fm-object-clip/wiki/Command-Line-Tool#commands). FMObjectClip 1.2.10 and older drop clip notes the first time they save the history. Update every Mac that shares a history.
+
 ## Select and delete entries
 
 - Cmd+click to add an entry to the selection. Shift+click to select a range. Cmd+A selects all the entries that the list shows.

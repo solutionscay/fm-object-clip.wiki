@@ -21,6 +21,7 @@ A test history in another folder is possible: start the app with `-HistoryFolder
 | `sha256` | The hash of the data |
 | `source` | `clipboard`, or `cli` for an entry from `fmclip add` |
 | `name` | Optional. The name from **Rename** or from `fmclip add --name`. The window shows it in place of `title`. |
+| `note` | Optional string. The note of the entry, one or more lines. The field is absent if there is no note. Backups include it. A merge fills only a missing note. |
 | `folder` | Optional. The folder of the entry. |
 | `position` | Optional. The sort order of the entry in its folder, or in the uncategorized group. It starts at 0. A drag in the app, `FOPO` or `fmclip add --order` sets it: `FOPO` 1 and `--order 1` give 0. A move to another folder removes it. It is not the clip number that the app shows. See [The order in a folder](Folders#the-order-in-a-folder). |
 | `archived` | Optional. `true` when you archived the entry. An entry in an archived folder is also archived, with no value here. See [Archive](Archive). |
@@ -59,6 +60,10 @@ Those versions do not know the class `XMSC`. One `XMSC` entry in `index.json`, a
 - **`fmclip`** stops with exit code 1 if a command opens the history.
 
 The old version does not change or delete the entries. Version 1.2.6 and later can open the history.
+
+### Clip notes and earlier versions
+
+**WARNING: FMObjectClip 1.2.10 and older drop clip notes the first time they save the history. Update every Mac that shares a history.**
 
 ## Backup file format
 
