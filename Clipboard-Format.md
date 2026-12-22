@@ -21,7 +21,7 @@ The pasteboard type of a class is `CorePasteboardFlavorType 0x` followed by the 
 - `XMSC` is for whole scripts, from the script list of the Script Workspace. The elements are `Script`, or `Group` for a script folder. The steps are in the `Script` elements. Paste it in the script list.
 - `XMSS` is for steps, from the step editor. The elements are `Step`, with no `Script` around them. Paste it in the step editor.
 
-In the list, the badges are **Script** for `XMSC` and **Steps** for `XMSS`. The **Scripts** filter shows both. FMObjectClip 1.2.6 and later capture `XMSC`. See [History Files](History-Files#whole-scripts-and-earlier-versions) before you share a history with an earlier version.
+In the list, each class has its own icon. When you select one entry, the bar on the right side shows the type name: **Script** (**Scripts** for more than one) for `XMSC`, and **Script Steps** for `XMSS`. The **Scripts** filter shows both. FMObjectClip 1.2.6 and later capture `XMSC`. See [History Files](History-Files#whole-scripts-and-earlier-versions) before you share a history with an earlier version.
 
 ## Name, folder and order from the clipboard
 
