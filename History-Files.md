@@ -22,6 +22,8 @@ A test history in another folder is possible: start the app with `-HistoryFolder
 | `source` | `clipboard`, or `cli` for an entry from `fmclip add` |
 | `name` | Optional. The name from **Rename** or from `fmclip add --name`. The window shows it in place of `title`. |
 | `note` | Optional string. The note of the entry, one or more lines. The field is absent if there is no note. Backups include it. A merge fills only a missing note. |
+| `fmFile` | Optional string. The name of the FileMaker file, without `.fmp12`. The user or `fmclip` sets it. |
+| `pinned` | Optional. `true` when you pinned the entry. |
 | `folder` | Optional. The folder of the entry. |
 | `position` | Optional. The sort order of the entry in its folder, or in the uncategorized group. It starts at 0. A drag in the app, `FOPO` or `fmclip add --order` sets it: `FOPO` 1 and `--order 1` give 0. A move to another folder removes it. It is not the clip number that the app shows. See [The order in a folder](Folders#the-order-in-a-folder). |
 | `archived` | Optional. `true` when you archived the entry. An entry in an archived folder is also archived, with no value here. See [Archive](Archive). |
@@ -29,11 +31,12 @@ A test history in another folder is possible: start the app with `-HistoryFolder
 
 - The file `folders.json` has the names of the folders, also the empty folders, in the order of the list.
 - The file `archived-folders.json` has the names of the archived folders. Each name is also in `folders.json`.
+- The file `pinned-folders.json` has the names of the pinned folders. There is no file if no folder has a pin. The order in `folders.json` does not change when you pin a folder.
 - The file `settings.json` has the settings (see [Settings](Settings)).
 - The file `.last-restore.json` has the class and the hashes of the last entry that **Copy Entry** or `fmclip restore` put on the clipboard. When the clipboard gets other contents, the app deletes the file.
 - The file `.generation` changes at each **Replace** from a backup (app or CLI). When an open window sees a new value, it clears its Undo steps, so that an Undo cannot bring entries of the old history into the new one.
 - The items of `index.json` are in the order of the capture time, newest first. The app shows them in the order of each folder (see [The order in a folder](Folders#the-order-in-a-folder)). The app calculates the clip numbers when it shows the list. The files do not keep them.
-- The history keeps 500 uncategorized entries (entries in no folder that are not archived). You can change the limit in **Settings**. When there are more uncategorized entries, the app or the CLI deletes the oldest uncategorized entries. Entries in folders and archived entries do not count, and the app never deletes them.
+- The history keeps 500 uncategorized entries (entries in no folder that are not archived and not pinned). You can change the limit in **Settings**. When there are more uncategorized entries, the app or the CLI deletes the oldest uncategorized entries. Entries in folders, archived entries and pinned entries do not count, and the app never deletes them.
 - If a new capture has the same class and the same content as an entry, the app does not add a new entry. It gives the old entry the new time and puts it first in `index.json`. The entry keeps the bytes of the first capture. If the entry was archived, it goes back to the main list. The same content is the same bytes, or the same canonical XML.
 - A copy from the app (**Copy Entry**) or from `fmclip restore` does not change the entry. The entry keeps its time and its place. When you paste, FileMaker Pro can put the same object on the clipboard again. The app does not move the entry for this capture. The rule stops when the clipboard gets other contents. Then an identical copy in FileMaker Pro moves the entry to the top again.
 - The canonical XML does not include these items:
@@ -61,9 +64,13 @@ Those versions do not know the class `XMSC`. One `XMSC` entry in `index.json`, a
 
 The old version does not change or delete the entries. Version 1.2.6 and later can open the history.
 
-### Clip notes and earlier versions
+### Notes, pins, file names and earlier versions
 
-**WARNING: FMObjectClip 1.2.10 and older drop clip notes the first time they save the history. Update every Mac that shares a history.**
+**WARNING: Older versions drop data that they do not know, the first time they save the history. Update every Mac that shares a history.**
+
+- 1.2.10 and older drop clip notes.
+- 1.2.9 and older also drop clip pins. Folder pins stay.
+- 1.2.8 and older also drop FileMaker file names.
 
 ## Backup file format
 
@@ -76,6 +83,7 @@ A backup is one file with the full history: all the entries with their XML, all 
 | `created` | The time of the backup, ISO 8601 |
 | `folders` | The folder names, in their order |
 | `archivedFolders` | The names of the archived folders. A backup from an earlier version has no `archivedFolders`. Then no folder is archived. |
+| `pinnedFolders` | The names of the pinned folders. A backup from an earlier version has no `pinnedFolders`. Then no folder has a pin. |
 | `settings` | The object of `settings.json`, or `null` |
 | `entries` | The entries, newest first. Each entry has the fields of `index.json`, also `position` and `archived`, and `data`: the XML bytes in base64. The bytes must agree with `sha256`. |
 

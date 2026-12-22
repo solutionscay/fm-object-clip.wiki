@@ -44,9 +44,33 @@ For layout objects that fail the portal check, **Copy Entry** asks first. **Canc
 
 Without a name, the app makes a title from the XML. For whole scripts, the title is the name of the first script, and the number of other scripts if there are more. For script steps, the title is the first comment that has text, and the number of steps. If no comment has text, the app uses a step in place of the comment.
 
-To give an entry a name, select **File** > **Rename…** (Cmd+R), or double-click the title on the right side. To go back to the automatic title, delete the name. The name does not change the XML.
+To give an entry a name, select **File** > **Edit Info…** (Cmd+R), or double-click the title on the right side. To go back to the automatic title, delete the name. The name does not change the XML.
 
 To copy the title as text, click the copy icon to the left of the title on the right side, or right-click the entry and select **Copy Name**. The app does not keep plain text, so this does not make an entry. Without a name, the app copies the automatic title.
+
+## Set the FileMaker file
+
+You can record the FileMaker file that a clip came from. The app does not find it for you: a clip shows *Unknown* until you set the file.
+
+- For one clip, select **File** > **Edit Info…** (Cmd+R) and type the name in **FileMaker file**. To clear it, delete the name.
+- For one or more clips, select them, right-click one of them and select **FileMaker File**. Then select a file name that you used before, **Other…** or **None**.
+
+The app removes `.fmp12` from the end of the name. From a script, use [`fmclip set-file`](Command-Line-Tool#commands).
+
+FMObjectClip 1.2.8 and older drop FileMaker file names the first time they save the history.
+
+## Pin a clip
+
+To pin the selected clips, select **File** > **Pin** (Shift-Cmd-P), right-click a clip and select **Pin**, or click the pin next to the title on the right side.
+
+- The **Pinned** section at the top of the list shows the pinned clips. Each clip also stays in its folder, with its number.
+- The filters and the search also apply to the **Pinned** section. The archive view does not show the section.
+- A pinned clip in the **Uncategorized** group does not count for the limit. When you unpin it, the limit applies again.
+- To take the pin off, select **Unpin**. To undo a pin or an unpin, select **Edit** > **Undo** (Cmd+Z).
+
+To pin a folder, see [Pinned folders](Folders#pinned-folders). From a script, use [`fmclip pin`](Command-Line-Tool#commands).
+
+FMObjectClip 1.2.9 and older drop clip pins the first time they save the history. Folder pins stay.
 
 ## Add a note to a clip
 
@@ -56,7 +80,7 @@ In version 1.2.11 and later, a clip can have a note, for example how to paste it
 2. Select **Edit Info…** and type in **Note**. Return makes a new line.
 3. Press Cmd+Return to save.
 
-The note shows above the code. A long note shows 3 lines. Click **Show more** to read all of it. To change the note, double-click it, or click the pencil that shows when the pointer is on it. To remove the note, delete the text.
+The note shows above the code. A long note shows 3 lines. Click **Show more** to read all of it. In version 1.2.12 and later, a click on a web or mail link in the note opens it. To change the note, double-click it, or click the pencil that shows when the pointer is on it. To remove the note, delete the text.
 
 A clip with a note has a note icon in the list. The search in the app also finds text in notes.
 
@@ -73,4 +97,4 @@ When you select more than one entry, **Move to Folder…**, **Archive** and **De
 
 ## Old entries in no folder
 
-The entries in no folder are in the **Uncategorized** group. The app keeps 500 of them. When there are more, the app deletes the oldest uncategorized entries. Entries in folders and archived entries do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders) or [archive](Archive) it. To change the limit, see [Settings](Settings).
+The entries in no folder are in the **Uncategorized** group. The app keeps 500 of them. When there are more, the app deletes the oldest uncategorized entries. Entries in folders, archived entries and pinned entries do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders), [pin](#pin-a-clip) it or [archive](Archive) it. To change the limit, see [Settings](Settings).

@@ -3,7 +3,7 @@
 | Menu | Items |
 |---|---|
 | fm-object-clip | About fm-object-clip, Check for Updates…, Settings… (Cmd+,), Quit (Cmd+Q) |
-| File | Copy Entry (Cmd+C), Rename… (Cmd+R), Move to Folder… (Control-Command-M), Save As… (Cmd+Shift+S), Archive (Control-Command-A), Delete… (Cmd+Delete). New Folder… (Cmd+Shift+N), Rename Folder…, Archive Folder, Delete Folder…, Move Folder Up, Move Folder Down. Back Up History…, Restore from Backup…. Close Window (Cmd+W). |
+| File | Copy Entry (Cmd+C), Edit Info… (Cmd+R), Pin (Shift-Cmd-P), Move to Folder… (Control-Command-M), Save As… (Cmd+Shift+S), Archive (Control-Command-A), Delete… (Cmd+Delete). New Folder… (Cmd+Shift+N), Rename Folder…, Archive Folder, Delete Folder…, Move Folder Up, Move Folder Down. Back Up History…, Restore from Backup…. Close Window (Cmd+W). |
 | Edit | The standard items. When the list has the keyboard focus, **Select All** (Cmd+A) and **Delete** act on the entries. |
 | View | All Types (Cmd+1), Scripts (Cmd+2), Tables (Cmd+3), Fields (Cmd+4), Layout (Cmd+5), Show XML (Cmd+Option+X), Show Archived (Shift-Command-A) |
 | Window | History Window (Cmd+0) and the standard items |
@@ -12,13 +12,14 @@
 Some items change their names:
 
 - With more than one entry selected, **Archive** and **Delete…** show the number, for example **Delete 6 Entries…**.
+- **Pin** is **Unpin** when all the selected entries have a pin. When a folder is selected, it is **Pin Folder** or **Unpin Folder**.
 - In the archive view, **Archive** is **Unarchive**, and **Archive Folder** is **Unarchive Folder** for an archived folder.
 - When you turn off **Ask before delete** in [Settings](Settings), **Delete…** and **Delete Folder…** have no "…".
 
 ## Right-click menus
 
-- **An entry:** Copy (the name of the type, for example **Copy Script Steps**), Copy Name, Rename…, Move to Folder, Save As…, Archive, Delete…. If the entry is in the selection, Move to Folder, Archive and Delete act on all the selected entries.
-- **A folder row:** Rename Folder…, Archive Folder, Delete Folder…, Move Folder Up, Move Folder Down, New Folder….
+- **An entry:** Copy (the name of the type, for example **Copy Script Steps**), Copy Name, Pin, Edit Info…, FileMaker File, Move to Folder, Save As…, Archive, Delete…. If the entry is in the selection, Pin, FileMaker File, Move to Folder, Archive and Delete act on all the selected entries.
+- **A folder row:** Pin Folder, Rename Folder…, Archive Folder, Delete Folder…, Move Folder Up, Move Folder Down, New Folder….
 - **The Uncategorized row:** New Folder….
 
 ## Keys in the list
