@@ -105,7 +105,7 @@ Use `--history DIR` to work with a separate history folder. The default is the [
 | `folder archive NAME` | Archives a folder with all its entries. |
 | `folder unarchive NAME` | Puts an archived folder back in the main list. |
 | `settings` | Shows the settings. |
-| `settings set KEY VALUE` | Sets one setting. `KEY` is `appearance` (`system`, `light` or `dark`), `uncategorized-name` (text), or `uncategorized-limit` (10 to 100000). A lower limit deletes the oldest uncategorized entries that are not pinned at once, with no question. If it deletes entries, the tool shows how many. A bad key or value gives exit code 2. |
+| `settings set KEY VALUE` | Sets one setting. `KEY` is `appearance` (`system`, `light` or `dark`), `uncategorized-name` (text), or `uncategorized-limit` (10 to 100000). A lower limit immediately deletes the oldest uncategorized entries that are not pinned, with no question. If it deletes entries, the tool shows how many. A bad key or value gives exit code 2. |
 | `backup FILE [--force]` | Writes the full history to one backup file (see [Backup](https://github.com/solutionscay/fm-object-clip/wiki/History-Files#backup-file-format)). The tool does not overwrite a file that exists, except with `--force`. |
 | `import-backup FILE` | Merge: adds the entries of the backup that are not in the history, and the missing folders. The settings do not change. If an entry is already in the history, the note from the backup fills only a missing note. |
 | `import-backup FILE --replace` | Replace: replaces the full history and the settings with the backup. First, the tool saves the current history to the `backups` folder next to the history folder. |
