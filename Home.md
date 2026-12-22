@@ -4,9 +4,7 @@ When you copy scripts, script steps, tables, fields or layout objects in FileMak
 
 Use it to keep the script steps, fields and layout objects that you use again in many solutions, or to move objects from one file to another without losing them when you copy something else.
 
-![The fm-object-clip window. On the left, the Pinned section shows two pinned clips. Below it, the pinned folder Inventory and the open folders Invoicing and Customers list the captured objects, each with a colored type icon and a date. On the right, the selected script, Inventory - Adjust Stock, shows its steps. The bar above the steps shows the type, FileMaker file, folder and captured time.](https://github.com/solutionscay/fm-object-clip/wiki/images/01-main-window-light.png)
-
-*This screenshot is from an earlier version. Version 1.2.14 and later do not have the card that shows next to the row under the pointer.*
+![The fm-object-clip window. On the left, the Pinned section shows three pinned clips. Below it, the open folders Invoicing and Customers list the captured objects, each with a colored type icon, a number and a date. A small mark shows which clips have a note. On the right, the selected script steps, Invoice - Find Overdue, show in the detail pane. The bar at the top shows the type, FileMaker file, folder and captured time. The note of the clip shows below the bar, above the steps.](https://github.com/solutionscay/fm-object-clip/wiki/images/01-main-window-light.png)
 
 fm-object-clip keeps only FileMaker objects. It never keeps plain text, and no setting changes this.
 
