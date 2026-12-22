@@ -65,7 +65,7 @@ To pin the selected clips, select **File** > **Pin** (Shift-Cmd-P), right-click 
 
 - The **Pinned** section at the top of the list shows the pinned clips. Each clip also stays in its folder, with its number.
 - The filters and the search also apply to the **Pinned** section. The archive view does not show the section.
-- A pinned clip in the **Uncategorized** group does not count for the limit. When you unpin it, the limit applies again.
+- A pinned clip in the **Uncategorized** group does not count for the limit. When you unpin it, it counts again, and the app can delete the oldest uncategorized entries at once.
 - To take the pin off, select **Unpin**. To undo a pin or an unpin, select **Edit** > **Undo** (Cmd+Z).
 
 To pin a folder, see [Pinned folders](Folders#pinned-folders). From a script, use [`fmclip pin`](Command-Line-Tool#commands).

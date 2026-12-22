@@ -14,7 +14,7 @@ If you archived an entry or its folder, the main list does not show it. Select *
 
 ## Why did old entries go away?
 
-The app keeps 500 entries in the **Uncategorized** group (the entries in no folder). When there are more, it deletes the oldest uncategorized entries. Entries in folders and archived entries do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders) or [archive](Archive) it. To change the limit, see [Settings](Settings).
+The app keeps 500 entries in the **Uncategorized** group (the entries in no folder). When there are more, it deletes the oldest uncategorized entries. Entries in folders, archived entries and pinned entries do not count, and the app never deletes them. To keep an entry, put it in a [folder](Folders), [pin](Usage-Guide#pin-a-clip) it or [archive](Archive) it. To change the limit, see [Settings](Settings).
 
 To get entries back that you deleted yourself, select **Edit** > **Undo** (Cmd+Z).
 

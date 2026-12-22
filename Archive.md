@@ -25,7 +25,7 @@ In the archive view, right-click the item and select **Unarchive** or **Unarchiv
 - An entry in an archived folder goes to the **Uncategorized** group. The folder stays archived. A short note at the bottom of the window tells you this.
 - A new copy of an archived object in FileMaker Pro also puts the entry back in the main list. If its folder is archived, the folder goes back to the main list too.
 
-When entries go back to the **Uncategorized** group, the limit can delete the oldest uncategorized entries.
+When entries go back to the **Uncategorized** group, the limit can delete the oldest uncategorized entries that are not pinned.
 
 ## Archive in other places
 

@@ -22,11 +22,11 @@ The page has 4 sections: **General**, **History**, **Archive** and **Backup**.
 | Setting | Default | What it does |
 |---|---|---|
 | Group name | Uncategorized | The name of the group for the entries in no folder. It changes only the label. A blank name gives "Uncategorized". |
-| Limit | 500 | The maximum number of entries in the uncategorized group, from 10 to 100000. When there are more, the app deletes the oldest uncategorized entries. |
+| Limit | 500 | The maximum number of entries in the uncategorized group, from 10 to 100000. Pinned entries and archived entries do not count. When there are more, the app deletes the oldest uncategorized entries that are not pinned. |
 
-Entries in folders and archived entries do not count for the limit, and the app never deletes them. To keep an entry, put it in a [folder](Folders) or [archive](Archive) it.
+Entries in folders, archived entries and pinned entries do not count for the limit, and the app never deletes them. To keep an entry, put it in a [folder](Folders), [pin](Usage-Guide#pin-a-clip) it or [archive](Archive) it. When you unpin an entry in no folder, it counts again, and the app can delete the oldest uncategorized entries at once.
 
-If you set a limit that is lower than the number of uncategorized entries now, the app asks first, for example "Delete the 40 oldest uncategorized entries?". Click **OK** to delete them, or **Cancel** to keep the old limit.
+If you set a limit that is lower than the number of uncategorized entries that count now, the app asks first, for example "Delete the 40 oldest uncategorized entries?". Click **OK** to delete them, or **Cancel** to keep the old limit.
 
 The section also shows the number of entries and folders, and the history folder. Click **Show in Finder** to open the history folder.
 
@@ -42,4 +42,4 @@ This section has the buttons **Back Up History…** and **Restore from Backup…
 
 The app keeps the appearance, the group name and the limit in `settings.json` in the history folder. See [History Files](History-Files). **Ask before delete**, the automatic update check and the recent folders of **Move to Folder** are preferences of the app on this Mac. They are not in `settings.json` or in a backup.
 
-Use `fmclip settings` to show the settings in `settings.json`. Use `fmclip settings set KEY VALUE` to change a setting. A lower limit from the tool deletes the oldest uncategorized entries at once, with no question. See [Command-Line Tool](Command-Line-Tool#commands).
+Use `fmclip settings` to show the settings in `settings.json`. Use `fmclip settings set KEY VALUE` to change a setting. A lower limit from the tool deletes the oldest uncategorized entries that are not pinned at once, with no question. See [Command-Line Tool](Command-Line-Tool#commands).
